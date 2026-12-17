@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Status – Liutografie</title>
+
 <style>
 :root{
   --bg0:#050806;
@@ -264,19 +265,48 @@ body{
 }
 
 @keyframes pulseGreen{
-  0%{ transform:scale(1); box-shadow:0 0 0 0 rgba(46,229,157,.55); }
-  70%{ transform:scale(1.08); box-shadow:0 0 0 20px rgba(46,229,157,0); }
-  100%{ transform:scale(1); box-shadow:0 0 0 0 rgba(46,229,157,0); }
+  0%{
+    transform:scale(1);
+    box-shadow:0 0 0 0 rgba(46,229,157,.55);
+  }
+  70%{
+    transform:scale(1.08);
+    box-shadow:0 0 0 20px rgba(46,229,157,0);
+  }
+  100%{
+    transform:scale(1);
+    box-shadow:0 0 0 0 rgba(46,229,157,0);
+  }
 }
+
 @keyframes pulseYellow{
-  0%{ transform:scale(1); box-shadow:0 0 0 0 rgba(255,211,106,.55); }
-  70%{ transform:scale(1.08); box-shadow:0 0 0 20px rgba(255,211,106,0); }
-  100%{ transform:scale(1); box-shadow:0 0 0 0 rgba(255,211,106,0); }
+  0%{
+    transform:scale(1);
+    box-shadow:0 0 0 0 rgba(255,211,106,.55);
+  }
+  70%{
+    transform:scale(1.08);
+    box-shadow:0 0 0 20px rgba(255,211,106,0);
+  }
+  100%{
+    transform:scale(1);
+    box-shadow:0 0 0 0 rgba(255,211,106,0);
+  }
 }
+
 @keyframes pulseRed{
-  0%{ transform:scale(1); box-shadow:0 0 0 0 rgba(255,77,109,.55); }
-  70%{ transform:scale(1.08); box-shadow:0 0 0 20px rgba(255,77,109,0); }
-  100%{ transform:scale(1); box-shadow:0 0 0 0 rgba(255,77,109,0); }
+  0%{
+    transform:scale(1);
+    box-shadow:0 0 0 0 rgba(255,77,109,.55);
+  }
+  70%{
+    transform:scale(1.08);
+    box-shadow:0 0 0 20px rgba(255,77,109,0);
+  }
+  100%{
+    transform:scale(1);
+    box-shadow:0 0 0 0 rgba(255,77,109,0);
+  }
 }
 
 .bigStatus{
@@ -339,8 +369,9 @@ body{
   max-width:1000px;
 }
 
-@media (max-width: 720px){
-  .screen{ padding:12px; }
+@media (max-width:720px){
+
+  .screen{padding:12px;}
 
   .card{
     min-height:calc(100svh - 24px);
@@ -394,47 +425,66 @@ body{
     font-size:12px;
   }
 
-  .statusHead{ gap:12px; }
+  .statusHead{gap:12px;}
 
   .liveDotBtn{
     width:20px;
     height:20px;
   }
 
-  .bigStatus{ font-size:clamp(34px,11vw,64px); }
-  .clock{ font-size:clamp(26px,9vw,46px); }
-  .date{ font-size:clamp(15px,4.4vw,22px); }
-  .holiday{ font-size:13px; }
-  .countdown{ font-size:clamp(16px,5vw,24px); }
-  .detail{ font-size:clamp(16px,4.8vw,24px); }
+  .bigStatus{font-size:clamp(34px,11vw,64px);}
+  .clock{font-size:clamp(26px,9vw,46px);}
+  .date{font-size:clamp(15px,4.4vw,22px);}
+  .holiday{font-size:13px;}
+  .countdown{font-size:clamp(16px,5vw,24px);}
+  .detail{font-size:clamp(16px,4.8vw,24px);}
 }
 </style>
 </head>
+
 <body>
 <div class="screen">
   <div class="card">
 
     <div class="topBar">
       <div class="headerPanel">
+
         <div class="logoWrap">
           <img src="liutografie-logo.jpg?v=2" alt="Liutografie Logo">
         </div>
 
         <div class="weatherPanel">
           <div class="weatherNow">
+
             <div class="weatherIcon" id="weatherIcon">🌍</div>
+
             <div class="weatherContent">
-              <div class="weatherMain" id="weatherMain">Wetter wird geladen …</div>
+              <div class="weatherMain" id="weatherMain">
+                Wetter wird geladen …
+              </div>
+
               <div class="weatherSub" id="weatherSub"></div>
             </div>
+
           </div>
         </div>
+
       </div>
     </div>
 
     <div class="statusHead">
-      <button class="liveDotBtn closed" id="liveDotBtn" aria-label="Vollbild umschalten" title="Vollbild"></button>
-      <div class="bigStatus closed" id="bigStatus">GESCHLOSSEN</div>
+
+      <button
+        class="liveDotBtn closed"
+        id="liveDotBtn"
+        aria-label="Vollbild umschalten"
+        title="Vollbild">
+      </button>
+
+      <div class="bigStatus closed" id="bigStatus">
+        GESCHLOSSEN
+      </div>
+
     </div>
 
     <div class="meta">
@@ -444,11 +494,18 @@ body{
     </div>
 
     <div class="countdown" id="countdown" style="display:none;"></div>
+
     <div class="detail" id="detail">—</div>
+
   </div>
 </div>
 
 <script>
+
+// ==========================================
+// REGULÄRE ÖFFNUNGSZEITEN
+// ==========================================
+
 const schedule = {
   0: [],
   1: [["09:00","13:00"],["15:00","18:30"]],
@@ -459,7 +516,25 @@ const schedule = {
   6: [["09:00","12:00"]]
 };
 
-const dayNames = ["Sonntag","Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag"];
+// ==========================================
+// SONDERÖFFNUNGSZEITEN
+// WEIHNACHTEN 2026 UND JAHRESWECHSEL
+//
+// [] bedeutet ganztägig geschlossen.
+// ==========================================
+
+const specialSchedule = {
+  "2026-12-24": [["09:00","12:00"]],
+  "2026-12-28": [],
+  "2026-12-29": [],
+  "2026-12-30": [],
+  "2026-12-31": [],
+  "2027-01-02": []
+};
+
+// ==========================================
+// WETTER BAD NENNDORF
+// ==========================================
 
 const WEATHER_LAT = 52.34;
 const WEATHER_LON = 9.38;
@@ -498,84 +573,217 @@ const weatherCodeMap = {
   99: "⛈️ Gewitter mit Hagel"
 };
 
-function weatherEmojiFromCode(code){
-  const map = {
-    0:"☀️",
-    1:"🌤️",
-    2:"⛅",
-    3:"☁️",
-    45:"🌫️",
-    48:"🌫️",
-    51:"🌦️",
-    53:"🌦️",
-    55:"🌧️",
-    56:"🌧️",
-    57:"🌧️",
-    61:"🌦️",
-    63:"🌧️",
-    65:"🌧️",
-    66:"🌧️",
-    67:"🌧️",
-    71:"🌨️",
-    73:"❄️",
-    75:"❄️",
-    77:"❄️",
-    80:"🌦️",
-    81:"🌧️",
-    82:"🌧️",
-    85:"🌨️",
-    86:"❄️",
-    95:"⛈️",
-    96:"⛈️",
-    99:"⛈️"
-  };
-  return map[code] || "🌍";
-}
-
 function weatherClassFromCode(code){
+
   if(code === 0) return "sunny";
+
   if(code === 1 || code === 2) return "partly";
+
   if(code === 3) return "cloudy";
+
   if(code === 45 || code === 48) return "fog";
-  if([51,53,55,56,57,61,63,65,66,67,80,81,82].includes(code)) return "rain";
-  if([71,73,75,77,85,86].includes(code)) return "snow";
-  if([95,96,99].includes(code)) return "storm";
+
+  if([51,53,55,56,57,61,63,65,66,67,80,81,82].includes(code)){
+    return "rain";
+  }
+
+  if([71,73,75,77,85,86].includes(code)){
+    return "snow";
+  }
+
+  if([95,96,99].includes(code)){
+    return "storm";
+  }
+
   return "cloudy";
 }
 
-function toMinutes(hhmm){
-  const h = parseInt(hhmm.slice(0,2), 10);
-  const m = parseInt(hhmm.slice(3,5), 10);
-  return h * 60 + m;
-}
+function renderWeather(data){
 
-function ymd(date){
-  const y = date.getFullYear();
-  const m = String(date.getMonth() + 1).padStart(2, "0");
-  const d = String(date.getDate()).padStart(2, "0");
-  return y + "-" + m + "-" + d;
-}
+  const icon = document.getElementById("weatherIcon");
+  const main = document.getElementById("weatherMain");
+  const sub = document.getElementById("weatherSub");
 
-function formatCountdown(ms){
-  const totalSec = Math.max(0, Math.floor(ms / 1000));
-  const days = Math.floor(totalSec / 86400);
-  const hours = Math.floor((totalSec % 86400) / 3600);
-  const minutes = Math.floor((totalSec % 3600) / 60);
-  const seconds = totalSec % 60;
+  const current = data?.current_weather;
+  const daily = data?.daily;
 
-  const timePart =
-    String(hours).padStart(2,"0") + ":" +
-    String(minutes).padStart(2,"0") + ":" +
-    String(seconds).padStart(2,"0");
+  if(!current){
 
-  if(days > 0){
-    return days + " Tag" + (days !== 1 ? "e " : " ") + timePart;
+    icon.textContent = "🌍";
+    icon.className = "weatherIcon cloudy";
+
+    main.textContent = "Wetter aktuell nicht verfügbar";
+    sub.textContent = "";
+
+    return;
   }
 
-  return timePart;
+  const code = current.weathercode;
+
+  const [emoji, ...words] =
+    (weatherCodeMap[code] || "🌍 Wetter unbekannt").split(" ");
+
+  icon.textContent = emoji;
+  icon.className = "weatherIcon " + weatherClassFromCode(code);
+
+  main.textContent =
+    words.join(" ") + " " +
+    Math.round(current.temperature) + "\u00A0°C";
+
+  sub.textContent =
+    "Wind " + Math.round(current.windspeed) + " km/h";
+
+  const min = daily?.temperature_2m_min?.[0];
+  const max = daily?.temperature_2m_max?.[0];
+
+  if(Number.isFinite(min) && Number.isFinite(max)){
+
+    sub.textContent +=
+      " · Heute " +
+      Math.round(min) + "–" +
+      Math.round(max) + "\u00A0°C";
+  }
 }
 
+async function fetchWeather(){
+
+  if(weatherCache && Date.now() - lastWeatherFetch < 600000){
+
+    renderWeather(weatherCache);
+    return;
+  }
+
+  const url =
+    "https://api.open-meteo.com/v1/forecast" +
+    "?latitude=" + WEATHER_LAT +
+    "&longitude=" + WEATHER_LON +
+    "&current_weather=true" +
+    "&daily=temperature_2m_max,temperature_2m_min" +
+    "&timezone=Europe%2FBerlin" +
+    "&forecast_days=1";
+
+  try{
+
+    const res = await fetch(url, {
+      cache:"no-store"
+    });
+
+    if(!res.ok){
+      throw new Error("HTTP " + res.status);
+    }
+
+    weatherCache = await res.json();
+    lastWeatherFetch = Date.now();
+
+    renderWeather(weatherCache);
+
+  } catch(err){
+
+    console.error("Wetter konnte nicht geladen werden:", err);
+
+    if(!weatherCache){
+      renderWeather(null);
+    }
+  }
+}
+
+// ==========================================
+// UHRZEIT UND DATUM
+// ==========================================
+
+const zone = "Europe/Berlin";
+
+const berlinFormat = new Intl.DateTimeFormat("de-DE", {
+  timeZone:zone,
+  year:"numeric",
+  month:"2-digit",
+  day:"2-digit",
+  hour:"2-digit",
+  minute:"2-digit",
+  second:"2-digit",
+  hourCycle:"h23"
+});
+
+const dateFormat = new Intl.DateTimeFormat("de-DE", {
+  timeZone:zone,
+  weekday:"long",
+  day:"2-digit",
+  month:"long",
+  year:"numeric"
+});
+
+const nextFormat = new Intl.DateTimeFormat("de-DE", {
+  timeZone:zone,
+  weekday:"long",
+  day:"2-digit",
+  month:"2-digit",
+  year:"numeric"
+});
+
+const pad = n => String(n).padStart(2,"0");
+
+const dayMs = 86400000;
+
+function berlinParts(ms){
+
+  const p = {};
+
+  for(const part of berlinFormat.formatToParts(ms)){
+
+    if(part.type !== "literal"){
+      p[part.type] = part.value;
+    }
+  }
+
+  return p;
+}
+
+function openingTime(day, time){
+
+  const [h,m] = time.split(":").map(Number);
+
+  const target = day + (h * 60 + m) * 60000;
+
+  const p = berlinParts(target);
+
+  const local = Date.UTC(
+    p.year,
+    p.month-1,
+    p.day,
+    p.hour,
+    p.minute
+  );
+
+  return target - (local - target);
+}
+
+// ==========================================
+// COUNTDOWN
+// ==========================================
+
+function formatCountdown(ms){
+
+  const total = Math.max(0, Math.ceil(ms / 1000));
+
+  const days = Math.floor(total / 86400);
+
+  const time = [
+    Math.floor(total / 3600) % 24,
+    Math.floor(total / 60) % 60,
+    total % 60
+  ].map(pad).join(":");
+
+  return days
+    ? days + (days === 1 ? " Tag " : " Tage ") + time
+    : time;
+}
+
+// ==========================================
+// FEIERTAGE NIEDERSACHSEN
+// ==========================================
+
 function easterSunday(year){
+
   const a = year % 19;
   const b = Math.floor(year / 100);
   const c = year % 100;
@@ -588,22 +796,23 @@ function easterSunday(year){
   const k = c % 4;
   const l = (32 + 2 * e + 2 * i - h - k) % 7;
   const m = Math.floor((a + 11 * h + 22 * l) / 451);
-  const month = Math.floor((h + l - 7 * m + 114) / 31);
-  const day = ((h + l - 7 * m + 114) % 31) + 1;
 
-  const dt = new Date(year, month - 1, day);
-  dt.setHours(0,0,0,0);
-  return dt;
+  const month =
+    Math.floor((h + l - 7 * m + 114) / 31);
+
+  const day =
+    ((h + l - 7 * m + 114) % 31) + 1;
+
+  return Date.UTC(year, month - 1, day);
 }
 
-function addDays(date, n){
-  const d = new Date(date);
-  d.setDate(d.getDate() + n);
-  d.setHours(0,0,0,0);
-  return d;
+function ymd(day){
+
+  return new Date(day).toISOString().slice(0,10);
 }
 
 function holidaysNDS(year){
+
   const map = new Map();
 
   map.set(year + "-01-01", "Neujahr");
@@ -614,308 +823,253 @@ function holidaysNDS(year){
   map.set(year + "-12-26", "2. Weihnachtstag");
 
   const easter = easterSunday(year);
-  map.set(ymd(addDays(easter, -2)), "Karfreitag");
-  map.set(ymd(addDays(easter, 1)), "Ostermontag");
-  map.set(ymd(addDays(easter, 39)), "Christi Himmelfahrt");
-  map.set(ymd(addDays(easter, 50)), "Pfingstmontag");
+
+  map.set(ymd(easter - 2*dayMs), "Karfreitag");
+  map.set(ymd(easter + dayMs), "Ostermontag");
+  map.set(ymd(easter + 39*dayMs), "Christi Himmelfahrt");
+  map.set(ymd(easter + 50*dayMs), "Pfingstmontag");
 
   return map;
 }
 
-function holidayName(date){
-  const map = holidaysNDS(date.getFullYear());
-  return map.get(ymd(date)) || null;
-}
+const holidayCache = new Map();
 
-function weatherTextFromCode(code){
-  if(typeof code !== "number") return "🌍 Wetter unbekannt";
-  return weatherCodeMap[code] || "🌍 Wetter unbekannt";
-}
+function holidayName(day){
 
-function renderWeather(data){
-  const iconEl = document.getElementById("weatherIcon");
-  const mainEl = document.getElementById("weatherMain");
-  const subEl = document.getElementById("weatherSub");
+  const year = new Date(day).getUTCFullYear();
 
-  if(!iconEl || !mainEl || !subEl || !data) return;
+  if(!holidayCache.has(year)){
 
-  const current = data.current_weather;
-  const daily = data.daily;
-
-  if(!current){
-    iconEl.textContent = "🌍";
-    iconEl.className = "weatherIcon cloudy";
-    mainEl.textContent = "Wetter aktuell nicht verfügbar";
-    subEl.textContent = "";
-    return;
+    holidayCache.set(year, holidaysNDS(year));
   }
 
-  const temp = Math.round(current.temperature);
-  const wind = Math.round(current.windspeed);
-  const text = weatherTextFromCode(current.weathercode);
-  const icon = weatherEmojiFromCode(current.weathercode);
-  const iconClass = weatherClassFromCode(current.weathercode);
-  const cleanText = text.replace(/^.+?\s/, "");
-  const tempText = temp + "\u00A0°C";
+  return holidayCache.get(year).get(ymd(day)) || "";
+}
 
-  let minMax = "";
-  if(
-    daily &&
-    daily.temperature_2m_min &&
-    daily.temperature_2m_max &&
-    daily.temperature_2m_min.length > 0 &&
-    daily.temperature_2m_max.length > 0
-  ){
-    const min = Math.round(daily.temperature_2m_min[0]);
-    const max = Math.round(daily.temperature_2m_max[0]);
-    minMax = "Heute " + min + "–" + max + "\u00A0°C";
+// ==========================================
+// ÖFFNUNGSZEITEN FÜR DAS JEWEILIGE DATUM
+// ==========================================
+
+function slotsForDate(day){
+
+  // Gesetzliche Feiertage
+
+  if(holidayName(day)){
+    return [];
   }
 
-  iconEl.textContent = icon;
-  iconEl.className = "weatherIcon " + iconClass;
-  mainEl.textContent = cleanText + " " + tempText;
-  subEl.textContent = "Wind " + wind + " km/h" + (minMax ? " · " + minMax : "");
+  // Sonderöffnungszeiten oder regulärer Wochenplan
+
+  return specialSchedule[ymd(day)]
+    ?? schedule[new Date(day).getUTCDay()];
 }
 
-function fetchWeather(){
-  const now = Date.now();
+// ==========================================
+// AKTUELLEN STATUS BERECHNEN
+// ==========================================
 
-  if(weatherCache && (now - lastWeatherFetch) < 10 * 60 * 1000){
-    renderWeather(weatherCache);
-    return;
-  }
+function statusNow(day, time){
 
-  const url =
-    "https://api.open-meteo.com/v1/forecast" +
-    "?latitude=" + encodeURIComponent(WEATHER_LAT) +
-    "&longitude=" + encodeURIComponent(WEATHER_LON) +
-    "&current_weather=true" +
-    "&daily=temperature_2m_max,temperature_2m_min" +
-    "&timezone=Europe%2FBerlin" +
-    "&forecast_days=1";
+  const slots = slotsForDate(day);
 
-  fetch(url, { cache: "no-store" })
-    .then(function(res){
-      if(!res.ok){
-        throw new Error("HTTP " + res.status);
-      }
-      return res.json();
-    })
-    .then(function(data){
-      weatherCache = data;
-      lastWeatherFetch = Date.now();
-      renderWeather(data);
-    })
-    .catch(function(err){
-      console.error("Wetter konnte nicht geladen werden:", err);
+  for(let i = 0; i < slots.length; i++){
 
-      const iconEl = document.getElementById("weatherIcon");
-      const mainEl = document.getElementById("weatherMain");
-      const subEl = document.getElementById("weatherSub");
+    const [start,end] = slots[i];
 
-      if(iconEl && mainEl && subEl && !weatherCache){
-        iconEl.textContent = "🌍";
-        iconEl.className = "weatherIcon cloudy";
-        mainEl.textContent = "Wetter aktuell nicht verfügbar";
-        subEl.textContent = "";
-      }
-    });
-}
+    if(time < start){
 
-function updateClock(now){
-  document.getElementById("digitalClock").textContent = now.toLocaleTimeString("de-DE", {
-    hour: "2-digit",
-    minute: "2-digit",
-    second: "2-digit",
-    timeZone: "Europe/Berlin"
-  });
-}
+      return i === 0
+        ? {state:"closed"}
+        : {state:"pause", resumesAt:start};
+    }
 
-function updateDate(now){
-  document.getElementById("date").textContent = now.toLocaleDateString("de-DE", {
-    weekday: "long",
-    day: "2-digit",
-    month: "long",
-    year: "numeric",
-    timeZone: "Europe/Berlin"
-  });
-}
+    if(time < end){
 
-function statusNow(now){
-  const hol = holidayName(now);
-  if(hol){
-    return { state:"closed", holiday:hol };
-  }
-
-  const day = now.getDay();
-  const minutes = now.getHours() * 60 + now.getMinutes();
-  const slots = schedule[day] || [];
-
-  for(let idx = 0; idx < slots.length; idx++){
-    const start = slots[idx][0];
-    const end = slots[idx][1];
-    const s = toMinutes(start);
-    const e = toMinutes(end);
-
-    if(minutes >= s && minutes < e){
-      const nextSlot = slots[idx + 1];
-      if(nextSlot){
-        return { state:"open", until:end, resumesAt:nextSlot[0] };
-      }
-      return { state:"open", until:end };
+      return {
+        state:"open",
+        until:end,
+        resumesAt:slots[i+1]?.[0]
+      };
     }
   }
 
-  for(let i = 0; i < slots.length - 1; i++){
-    const currentEnd = toMinutes(slots[i][1]);
-    const nextStart = toMinutes(slots[i + 1][0]);
-
-    if(minutes >= currentEnd && minutes < nextStart){
-      return { state:"pause", resumesAt:slots[i + 1][0] };
-    }
-  }
-
-  return { state:"closed" };
+  return {state:"closed"};
 }
 
-function nextOpeningDate(now){
-  for(let add = 0; add <= 14; add++){
-    const d = new Date(now);
-    d.setDate(now.getDate() + add);
-    d.setHours(0,0,0,0);
+// ==========================================
+// NÄCHSTE TATSÄCHLICHE ÖFFNUNG
+// ==========================================
 
-    if(holidayName(d)) continue;
+function nextOpeningDate(day, now){
 
-    const dow = d.getDay();
-    const slots = schedule[dow] || [];
-    if(!slots.length) continue;
+  for(let i = 0; i <= 14; i++){
 
-    if(add === 0){
-      const curMin = now.getHours() * 60 + now.getMinutes();
+    const date = day + i * dayMs;
 
-      for(let i = 0; i < slots.length; i++){
-        const start = slots[i][0];
-        if(toMinutes(start) > curMin){
-          const n = new Date(now);
-          n.setHours(
-            parseInt(start.slice(0,2),10),
-            parseInt(start.slice(3,5),10),
-            0,
-            0
-          );
-          return n;
-        }
+    for(const [start] of slotsForDate(date)){
+
+      const ms = openingTime(date, start);
+
+      if(ms > now){
+
+        return {ms, start};
       }
-    } else {
-      const start = slots[0][0];
-      const n = new Date(d);
-      n.setHours(
-        parseInt(start.slice(0,2),10),
-        parseInt(start.slice(3,5),10),
-        0,
-        0
-      );
-      return n;
     }
   }
 
   return null;
 }
 
-function setLiveDot(state){
-  const btn = document.getElementById("liveDotBtn");
-  btn.className = "liveDotBtn " + state;
-}
+// ==========================================
+// STATUSANZEIGE AKTUALISIEREN
+// ==========================================
 
-function renderStatus(){
-  const now = new Date();
+function renderStatus(now = Date.now()){
 
-  updateClock(now);
-  updateDate(now);
+  const p = berlinParts(now);
 
-  const todayHol = holidayName(now);
-  const holidayLine = document.getElementById("holidayLine");
+  const day = Date.UTC(
+    p.year,
+    p.month-1,
+    p.day
+  );
 
-  if(todayHol){
-    holidayLine.textContent = "Feiertag: " + todayHol;
-  } else {
-    holidayLine.textContent = "";
-  }
+  const time = p.hour + ":" + p.minute;
 
-  const st = statusNow(now);
+  const hol = holidayName(day);
+
+  const st = statusNow(day, time);
+
+  document.getElementById("digitalClock").textContent =
+    time + ":" + p.second;
+
+  document.getElementById("date").textContent =
+    dateFormat.format(now);
+
+  document.getElementById("holidayLine").textContent =
+    hol ? "Feiertag: " + hol : "";
+
   const big = document.getElementById("bigStatus");
+
   const detail = document.getElementById("detail");
+
   const cd = document.getElementById("countdown");
 
-  const prefix = todayHol ? ("Heute: " + todayHol + " · ") : "";
+  document.getElementById("liveDotBtn").className =
+    "liveDotBtn " + st.state;
+
+  big.className = "bigStatus " + st.state;
+
+  // GEÖFFNET
 
   if(st.state === "open"){
-    setLiveDot("open");
+
     big.textContent = "GEÖFFNET";
-    big.className = "bigStatus open";
+
     cd.style.display = "none";
 
-    if(st.resumesAt){
-      detail.textContent = "Heute bis " + st.until + " Uhr · ab " + st.resumesAt + " Uhr wieder geöffnet";
-    } else {
-      detail.textContent = "Heute bis " + st.until + " Uhr";
-    }
+    detail.textContent =
+      "Heute bis " + st.until + " Uhr" +
+      (st.resumesAt
+        ? " · ab " + st.resumesAt + " Uhr wieder geöffnet"
+        : "");
+
     return;
   }
+
+  // MITTAGSPAUSE
 
   if(st.state === "pause"){
-    setLiveDot("pause");
-    big.textContent = "MITTAGSPAUSE";
-    big.className = "bigStatus pause";
 
-    const resumeMin = toMinutes(st.resumesAt);
-    const resume = new Date(now);
-    resume.setHours(Math.floor(resumeMin / 60), resumeMin % 60, 0, 0);
+    big.textContent = "MITTAGSPAUSE";
+
+    const resume = openingTime(day, st.resumesAt);
 
     cd.style.display = "block";
-    cd.innerHTML = "Öffnet wieder in <strong>" + formatCountdown(resume - now) + "</strong>";
-    detail.textContent = "Heute ab " + st.resumesAt + " Uhr wieder geöffnet";
+
+    cd.innerHTML =
+      "Öffnet wieder in <strong>" +
+      formatCountdown(resume - now) +
+      "</strong>";
+
+    detail.textContent =
+      "Heute ab " + st.resumesAt + " Uhr wieder geöffnet";
+
     return;
   }
 
-  setLiveDot("closed");
-  big.textContent = "GESCHLOSSEN";
-  big.className = "bigStatus closed";
+  // GESCHLOSSEN
 
-  const next = nextOpeningDate(now);
+  big.textContent = "GESCHLOSSEN";
+
+  const next = nextOpeningDate(day, now);
 
   if(next){
-    const hh = String(next.getHours()).padStart(2,"0");
-    const mm = String(next.getMinutes()).padStart(2,"0");
 
     cd.style.display = "block";
-    cd.innerHTML = "Öffnet in <strong>" + formatCountdown(next - now) + "</strong>";
-    detail.textContent = prefix + "Nächste Öffnung: " + dayNames[next.getDay()] + " " + hh + ":" + mm + " Uhr";
+
+    cd.innerHTML =
+      "Öffnet in <strong>" +
+      formatCountdown(next.ms - now) +
+      "</strong>";
+
+    detail.textContent =
+      "Nächste Öffnung: " +
+      nextFormat.format(next.ms) +
+      " um " +
+      next.start +
+      " Uhr";
+
   } else {
+
     cd.style.display = "none";
-    detail.textContent = prefix + "Derzeit geschlossen";
+
+    detail.textContent = "Derzeit geschlossen";
   }
 }
 
+// ==========================================
+// VOLLBILDMODUS
+// ==========================================
+
 async function toggleFullscreen(){
+
   try{
+
     if(!document.fullscreenElement){
+
       await document.documentElement.requestFullscreen();
+
     } else {
+
       await document.exitFullscreen();
     }
+
   } catch(err){
+
     console.error("Vollbild fehlgeschlagen:", err);
   }
 }
 
-document.getElementById("liveDotBtn").addEventListener("click", toggleFullscreen);
+document.getElementById("liveDotBtn")
+  .addEventListener("click", toggleFullscreen);
+
+// ==========================================
+// INITIALISIERUNG
+// ==========================================
 
 renderStatus();
+
 fetchWeather();
 
+// Status jede Sekunde aktualisieren
+
 setInterval(renderStatus, 1000);
+
+// Wetter alle 10 Minuten aktualisieren
+
 setInterval(fetchWeather, 10 * 60 * 1000);
+
 </script>
 </body>
 </html>
