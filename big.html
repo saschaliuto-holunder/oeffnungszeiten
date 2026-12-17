@@ -446,7 +446,7 @@ body{overflow:auto;background-attachment:fixed}
 .screen{padding:clamp(8px,1.8vmin,22px)}
 .card{
   --oben:clamp(62px,11svh,128px);
-  --unten:clamp(80px,15svh,180px);
+  --unten:clamp(94px,18.3svh,228px);
   --seite:clamp(20px,5vw,94px);
   min-width:0;
   position:relative;
@@ -471,16 +471,7 @@ body{overflow:auto;background-attachment:fixed}
 .funkeln{animation:glanz 3.8s ease-in-out infinite alternate}
 .zweit{animation-delay:-2.7s;animation-duration:4.7s}
 @keyframes glanz{from{opacity:.55}to{opacity:1}}
-.flocke{
-  position:absolute;top:-18px;border-radius:50%;background:#fffcef;
-  animation:schnee var(--dauer) linear var(--start) infinite;
-}
-@keyframes schnee{
-  0%{transform:translate(0,0);opacity:0}
-  12%,85%{opacity:var(--hell)}
-  48%{transform:translate(var(--wind),var(--mitte))}
-  100%{transform:translate(0,var(--weg));opacity:0}
-}
+#fest canvas{position:absolute;inset:0;width:100%;height:100%}
 .headerPanel{min-height:0;box-shadow:0 0 0 2px #dfbc74,0 12px 30px #0003}
 .logoWrap{padding:clamp(10px,1.5svh,18px) 24px}
 .logoWrap img{height:clamp(76px,13.2svh,144px)}
@@ -496,7 +487,7 @@ body{overflow:auto;background-attachment:fixed}
 .countdown strong{white-space:nowrap}
 .detail{font-size:clamp(18px,min(2vw,3.5svh),34px);text-wrap:balance}
 @media(max-width:720px){
-  .card{--seite:clamp(14px,4vw,25px);--oben:clamp(55px,9svh,85px);--unten:clamp(72px,12svh,125px);gap:clamp(10px,2.2svh,20px)}
+  .card{--seite:clamp(14px,4vw,25px);--oben:clamp(55px,9svh,85px);--unten:min(43vw,clamp(85px,16.5svh,168px));gap:clamp(10px,2.2svh,20px)}
   .headerPanel{border-radius:15px}
   .logoWrap{padding:10px 12px}
   .logoWrap img{height:clamp(55px,10svh,94px)}
@@ -512,7 +503,7 @@ body{overflow:auto;background-attachment:fixed}
   .countdown,.detail{font-size:clamp(16px,4.65vw,24px)}
 }
 @media(min-width:721px) and (max-height:620px){
-  .card{--oben:52px;--unten:65px;gap:8px}
+  .card{--oben:52px;--unten:80px;gap:8px}
   .logoWrap img{height:62px}
   .weatherPanel{padding:8px 14px}
   .weatherIcon{width:54px;height:54px;font-size:30px}
@@ -522,7 +513,7 @@ body{overflow:auto;background-attachment:fixed}
 }
 @media(prefers-reduced-motion:reduce){
   .funkeln,.liveDotBtn{animation:none!important}
-  .flocke{display:none}
+  
 }
 </style>
 </head>
@@ -1200,8 +1191,8 @@ setInterval(fetchWeather, 10 * 60 * 1000);
       const b=5+i*2.9,y=-54+i*7.9;
       const z=`M0 ${y}l${-b} 13  ${b*.43} -2 ${b*.57} 2 ${b*.53} -2 ${b*.47} 2Z`;
       return pfad(z,"currentColor")+
-        pfad(`M0 ${y}l${-b} 13 ${b*.6} -4 ${b*.4} 1 ${b*.45} -1 ${b*.55} 4Z`,"#b8d5d9")+
-        pfad(`M0 ${y}l${-b} 13 ${b*.7} -6 ${b*.3} 1Z`,"#f4fcff");
+        `<g class="astSchnee" stroke="#e4f7ff" stroke-linejoin="round">`+pfad(`M0 ${y}l${-b} 13 ${b*.6} -4 ${b*.4} 1 ${b*.45} -1 ${b*.55} 4Z`,"#b8d5d9")+
+        pfad(`M0 ${y}l${-b} 13 ${b*.7} -6 ${b*.3} 1Z`,"#f4fcff")+"</g>";
     });
     const defs = `<defs>
       ${verlauf("rot",["#ffb29c","#e73842","#ab0c25","#5c081c"])}
@@ -1236,6 +1227,7 @@ setInterval(fetchWeather, 10 * 60 * 1000);
       <g id="fenster">
         ${punkt(0,0,12,"url(#schein)",.7)}
         <rect x="-4" y="-5" width="8" height="10" rx="1" fill="#ffe59a"/>
+        <path class="fensterSchnee" d="M-5 5H5" stroke="#fff" stroke-linecap="round"/>
         ${linie("M-4 0H4 M0-5V5","#9f5128",1)}
       </g>
     </defs>`;
@@ -1280,9 +1272,10 @@ setInterval(fetchWeather, 10 * 60 * 1000);
       return gruppe(x,y,s,
         pfad("M-24 0V-26L0-46 24-26V0Z",farbe)+
         pfad("M9-34V-48H16V-29Z","#913729")+
-        linie("M8-48H17","#fff",3)+
+        linie("M8-48H17","#522b20",2)+
+        '<path class="kappe" d="M8-49H17" stroke="#fff" stroke-linecap="round"/>'+
         linie("M-29-24L0-48 29-24","#493227",8)+
-        linie("M-29-28L0-51 29-28","#f3fbff",7)+
+        '<path class="dachSchnee" d="M-29-24L0-48 29-24" fill="none" stroke="#f4fbff" stroke-linecap="round" stroke-linejoin="round"/>'+
         pfad("M-5 0V-16H5V0Z","#412920")+
         motiv("fenster",-15,-15,.94)+motiv("fenster",15,-15,.94)+motiv("fenster",0,-32,.75)+
         folge(7,i=>punkt((i-3)*7,-32-Math.cos((i-3)*.51)*13,1.1,"#ffdd84"))
@@ -1298,11 +1291,55 @@ setInterval(fetchWeather, 10 * 60 * 1000);
           });
         })+motiv("licht",0,-55,.91)+motiv("stern",0,-55,.62));
     }
-    const b=unten/112, B=w/b;
-    let dorf=folge(Math.round(B/16),()=>punkt(zufall()*B,6+zufall()*72,zufall()*1.25+.4,"#fffde6",zufall()*.6+.22));
-    dorf+=pfad(`M0 75`+folge(Math.ceil(B/15)+1,i=>` L${15*i} ${67+10*Math.sin(i*.37)}`)+`V112H0Z`,"#355c60");
-    dorf+='<g color="#487573" opacity=".6">'+folge(Math.ceil(B/16)+1,i=>motiv("tanne",i*16,91,.38+zufall()*.47))+"</g>";
-    dorf+=pfad(`M0 92Q${B/4} 68 ${B/2} 88T${B} 87V112H0Z`,"#b8d5d9");
+    // Licht und Himmel über den Dächern
+    const b=Math.min(unten/136,w/308), B=w/b;
+    const himmel = `<defs>
+      <linearGradient id="schneeluft" x2="0" y2="1">
+        <stop stop-color="#51788c" stop-opacity="0"/>
+        <stop offset=".48" stop-color="#60879c" stop-opacity=".65"/>
+        <stop offset="1" stop-color="#a3ccd9"/>
+      </linearGradient>
+      <linearGradient id="blau" x2="0" y2="1">
+        <stop stop-color="#49a7ce" stop-opacity="0"/>
+        <stop offset=".27" stop-color="#3d90bb" stop-opacity=".72"/>
+        <stop offset=".59" stop-color="#9adcf0"/>
+        <stop offset=".79" stop-color="#ffe4a8"/>
+      </linearGradient>
+      <radialGradient id="sonnenlicht">
+        <stop stop-color="#fffadf"/>
+        <stop offset=".24" stop-color="#ffeb87" stop-opacity=".93"/>
+        <stop offset=".56" stop-color="#ffd55c" stop-opacity=".35"/>
+        <stop offset="1" stop-color="#ffdd86" stop-opacity="0"/>
+      </radialGradient>
+      ${verlauf("sonnengelb",["#fffef2","#fff6aa","#ffcc47"])}
+      <g id="wolke" fill="#ffffef">
+        <path d="M-50 2Q-53-4-34-4Q-25-16-13-10Q1-32 19-9Q30-13 37-3Q50-3 52 2Z"/>
+      </g>
+    </defs>
+    <rect width="${B}" height="136" fill="url(#schneeluft)"/>
+    <rect id="tag" width="${B}" height="136" fill="url(#blau)"/>
+    <g id="sonne">
+      ${punkt(0,0,85,"url(#sonnenlicht)")}
+      <g id="strahlen">
+        ${folge(16,i=>gruppe(0,0,1,linie("M0 -21V-"+(i%2?26:32),"#ffe994",2.5),i*22.5))}
+      </g>
+      ${punkt(0,0,16.5,"url(#sonnengelb)")}
+      ${punkt(0,0,16,"none").replace('fill="none"','fill="none" stroke="#fff9cd" stroke-width="1.5"')}
+    </g>
+    <g id="wolken">${folge(Math.ceil(B/167),i=>motiv("wolke",52+i*172,39+zufall()*24,.42+zufall()*.5))}</g>`;
+    // Mehrere Tiefenebenen. Die Schneeflächen steigen unabhängig voneinander.
+    function huegel(y,phase,farbe){
+      let d="M-10 "+y;
+      for(let x=0;x<B+24;x+=8){
+        const hoehe=y+3.4*Math.sin(x*.038+phase)+1.4*Math.sin(x*.092)+2*Math.cos(x*.019+phase);
+        d+=" L"+x+" "+hoehe.toFixed(2);
+      }
+      return pfad(d+"V200H-10Z",farbe);
+    }
+    let dorf=himmel+'<g transform="translate(0 21)">';
+    dorf+=huegel(76,0,"#426d77")+huegel(84,3,"#385e60");
+    dorf+='<g color="#325953" opacity=".82">'+folge(Math.ceil(B/16)+1,i=>motiv("tanne",i*16,94,.31+zufall()*.46))+"</g>";
+    dorf+=huegel(85,1,"#527753")+'<g id="wiese">'+huegel(84,1,"#c7e2ea")+'</g>';
     dorf+='<g color="#164437">';
     const gruppen=Math.max(1,Math.round(B/430));
     for(let i=0;i<gruppen;i++){
@@ -1327,33 +1364,139 @@ setInterval(fetchWeather, 10 * 60 * 1000);
       }
     }
     dorf+="</g>";
-    dorf+=pfad("M0 99"+folge(Math.ceil(B/12)+1,i=>` L${12*i} ${96+4*Math.sin(i*.39)}`)+"V113H0Z","#f6fcff");
-    dorf+=pfad(`M0 102Q${B/4} 112 ${B/2} 104T${B} 105V113H0Z`,"#d4e8ec");
+    dorf+=huegel(95,0,"#365c45")+huegel(104,1,"#264b3c")+huegel(110,3,"#183c33");
+    dorf+='<g id="wehe">'+huegel(96,0,"#f8feff")+huegel(102,1,"#cde4ef")+huegel(107,2,"#e7f6fc")+'</g>';
+    dorf+='<g id="vorn">'+huegel(107,3,"#fbfeff")+huegel(113,2,"#c8e3f2")+'</g>';
+    dorf+='<g id="glitzer">'+folge(Math.ceil(B/15),i=>motiv("kristall",i*15,101+zufall()*10,.09+zufall()*.14,25))+'</g>';
 
-    // Die Schneeflocken bleiben in den Randbereichen.
-    let seiten="",schnee="";
+    dorf+="</g>";
+    let seiten="";
     for(const links of [true,false]){
-      const x=t=>links?t:w-t;
       for(let i=0;i<5;i++){
         const y=oben+(h-oben-unten)*(i+.45)/5;
-        seiten+=motiv(i%2?"stern":"kristall",x(rand*.47),y,Math.min(1.3,rand/40)*(.7+zufall()*.45),i*12);
-      }
-      for(let i=0;i<Math.min(44,Math.ceil(w/30));i++){
-        const groesse=1.5+zufall()*2.9;
-        schnee+=`<i class="flocke" style="left:${x(rand*(.22+zufall()*.5))}px;width:${groesse}px;height:${groesse}px;--hell:${.25+zufall()*.58};--dauer:${10+zufall()*14}s;--start:-${zufall()*24}s;--wind:${rand*(zufall()-.5)*.35}px"></i>`;
+        seiten+=motiv(i%2?"stern":"kristall",links?rand*.47:w-rand*.47,y,Math.min(1.3,rand/40)*(.7+zufall()*.45),i*12);
       }
     }
-    feld.style.setProperty("--weg",(h+40)+"px");
-    feld.style.setProperty("--mitte",h*.48+"px");
     feld.innerHTML=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}">
       ${defs}
       <g opacity=".76">${seiten}</g>
       ${gruppe(0,0,a,girlande)}
-      ${gruppe(0,h-unten,b,dorf)}
-    </svg>`+schnee;
+      ${gruppe(0,h-136*b,b,dorf)}
+    </svg><canvas></canvas>`;
+    const el=id=>feld.querySelector("#"+id);
+    const szene = ["sonne","tag","strahlen","wolken","wiese","wehe","vorn","glitzer"].map(el);
+    const [sonne,tag,strahlen,wolken,wiese,wehe,vorn,glitzer]=szene;
+    const dach=feld.querySelectorAll(".dachSchnee");
+    const aeste=feld.querySelectorAll(".astSchnee");
+    const kappen=feld.querySelectorAll(".kappe");
+    const bank=feld.querySelectorAll(".fensterSchnee");
+    const schneefeld=feld.querySelector("canvas");
+    const ctx=schneefeld.getContext("2d");
+    const dpr=Math.min(devicePixelRatio||1,1.5);
+    schneefeld.width=Math.round(w*dpr);
+    schneefeld.height=Math.round(h*dpr);
+    ctx.scale(dpr,dpr);
+    ctx.fillStyle="#f5fdff";
+    const flocken=Array.from({length:Math.min(800,Math.max(145,Math.round(w*h/2100)))},()=>{
+      const z=zufall();
+      return {x:zufall()*w,y:zufall()*h,r:.62+z*z*2.15,v:23+z*48,
+        phase:zufall()*6.28,hell:.46+z*.51,wind:6+zufall()*15};
+    });
+    let staerke=0,warSchnee=false;
+    bewegt=()=>staerke>0;
+    const sanft=t=>{t=Math.min(1,Math.max(0,t));return t*t*(3-2*t)};
+    const verschiebe=(k,x,y)=>k.setAttribute("transform","translate("+x+" "+y+")");
+    const deckkraft=(k,v)=>k.setAttribute("opacity",v.toFixed(4));
+    aktualisieren=()=>{
+      const t=zyklus();
+      const schneit=t<1;
+      const zeit=schneit?t:t-1;
+      const menge=schneit?zeit:1-zeit;
+      const sonnenlicht=schneit?0:sanft(zeit*35)*sanft((1-zeit)*30);
+      const hoehe=schneit?0:Math.pow(Math.sin(Math.PI*zeit),.59);
+      staerke=schneit?(.68+.32*Math.sin(Math.PI*zeit))*sanft(zeit*240)*sanft((1-zeit)*210):0;
+      // Im Sonnenlicht lichten sich die Wolken, die Sonne steigt über die Häuser.
+      deckkraft(tag,sonnenlicht);
+      deckkraft(sonne,sonnenlicht);
+      verschiebe(sonne,B*(.23+.54*zeit),78-sonnenlicht*(28+16*hoehe));
+      strahlen.setAttribute("transform","rotate("+(zeit*135)+")");
+      deckkraft(wolken,.21-.13*sonnenlicht);
+      verschiebe(wolken,24*Math.sin(t*Math.PI),0);
+      // Schnee auf den Bäumen, auf Dachfirsten, Schornsteinen und Fensterbänken
+      const baumSchnee=sanft(menge*1.35);
+      for(const ast of aeste){
+        deckkraft(ast,baumSchnee);
+        ast.setAttribute("stroke-width",(2.25*menge).toFixed(2));
+      }
+      for(const d of dach){
+        const dicke=11*menge;
+        d.setAttribute("stroke-width",dicke);
+        verschiebe(d,0,-3.3-dicke*.48);
+        deckkraft(d,sanft(menge*12));
+      }
+      for(const k of kappen){
+        k.setAttribute("stroke-width",5*menge);
+        verschiebe(k,0,-menge*2.4);
+      }
+      for(const f of bank){
+        f.setAttribute("stroke-width",3*menge);
+        deckkraft(f,sanft(menge*2));
+      }
+      deckkraft(wiese,sanft(menge*5));
+      verschiebe(wiese,0,-menge*9);
+      verschiebe(wehe,0,22-45*menge);
+      verschiebe(vorn,0,15-27*menge);
+      deckkraft(glitzer,sanft(menge*3)*(.45+.5*sonnenlicht));
+      verschiebe(glitzer,0,17-27*menge);
+      if(ruhig.matches || !staerke) malen(zeitFlocken);
+      if(!ruhig.matches && staerke && !frame) frame=requestAnimationFrame(bild);
+    };
+    malen=sek=>{
+      if(!staerke && !warSchnee) return;
+      ctx.clearRect(0,0,w,h);
+      warSchnee=staerke>0;
+      if(!warSchnee) return;
+      for(const f of flocken){
+        const y=(f.y+sek*f.v)%(h+12)-6;
+        const x=(f.x+sek*7+Math.sin(sek*.8+f.phase)*f.wind+w+10)%(w+20)-10;
+        // Hinter der Schrift nur zarter Schnee, unten und außen volle Dichte.
+        const randlicht=sanft((.45-Math.abs(x/w-.5))*-9+1);
+        const untenlicht=sanft((y-h+unten*1.25)/(unten*.57));
+        ctx.globalAlpha=staerke*f.hell*(.14+.86*Math.max(randlicht,untenlicht));
+        ctx.beginPath();
+        ctx.arc(x,y,f.r,0,Math.PI*2);
+        ctx.fill();
+      }
+    };
+    aktualisieren();
+    malen(zeitFlocken);
+  }
+
+  // Nach Berliner Uhrzeit, auch nach einem Neuladen und in anderen Zeitzonen.
+  // Ungerade Stunden schneit es. In geraden Stunden schmilzt der Schnee.
+  function zyklus(){
+    const jetzt=Date.now();
+    const p=berlinParts(jetzt);
+    return (Number(p.hour)+1)%2+(Number(p.minute)*60+Number(p.second)+jetzt%1000/1000)/3600;
+  }
+  let aktualisieren=()=>{},malen=()=>{},bewegt=()=>false,zeitFlocken=0;
+  const ruhig=matchMedia("(prefers-reduced-motion: reduce)");
+  let letzterFrame=0,frame=0;
+  function bild(ms){
+    frame=0;
+    if(ruhig.matches || !bewegt()) return;
+    if(ms-letzterFrame>=32){
+      zeitFlocken+=Math.min(.1,(ms-letzterFrame)/1000);
+      letzterFrame=ms;
+      malen(zeitFlocken);
+    }
+    frame=requestAnimationFrame(bild);
   }
   zeichnen();
   new ResizeObserver(zeichnen).observe(feld);
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden) aktualisieren()});
+  window.addEventListener("pageshow",()=>aktualisieren());
+  setInterval(()=>aktualisieren(),1000);
 })();
 </script>
 </body>
