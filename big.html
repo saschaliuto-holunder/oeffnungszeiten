@@ -471,16 +471,6 @@ body{overflow:auto;background-attachment:fixed}
 .funkeln{animation:glanz 3.8s ease-in-out infinite alternate}
 .zweit{animation-delay:-2.7s;animation-duration:4.7s}
 @keyframes glanz{from{opacity:.55}to{opacity:1}}
-.flocke{
-  position:absolute;top:-18px;border-radius:50%;background:#fffcef;
-  animation:schnee var(--dauer) linear var(--start) infinite;
-}
-@keyframes schnee{
-  0%{transform:translate(0,0);opacity:0}
-  12%,85%{opacity:var(--hell)}
-  48%{transform:translate(var(--wind),var(--mitte))}
-  100%{transform:translate(0,var(--weg));opacity:0}
-}
 .headerPanel{min-height:0;box-shadow:0 0 0 2px #dfbc74,0 12px 30px #0003}
 .logoWrap{padding:clamp(10px,1.5svh,18px) 24px}
 .logoWrap img{height:clamp(76px,13.2svh,144px)}
@@ -522,7 +512,6 @@ body{overflow:auto;background-attachment:fixed}
 }
 @media(prefers-reduced-motion:reduce){
   .funkeln,.liveDotBtn{animation:none!important}
-  .flocke{display:none}
 }
 </style>
 </head>
@@ -1330,27 +1319,21 @@ setInterval(fetchWeather, 10 * 60 * 1000);
     dorf+=pfad("M0 99"+folge(Math.ceil(B/12)+1,i=>` L${12*i} ${96+4*Math.sin(i*.39)}`)+"V113H0Z","#f6fcff");
     dorf+=pfad(`M0 102Q${B/4} 112 ${B/2} 104T${B} 105V113H0Z`,"#d4e8ec");
 
-    // Die Schneeflocken bleiben in den Randbereichen.
-    let seiten="",schnee="";
+    // Feste Sterne und Ornamente am Rand.
+    let seiten="";
     for(const links of [true,false]){
       const x=t=>links?t:w-t;
       for(let i=0;i<5;i++){
         const y=oben+(h-oben-unten)*(i+.45)/5;
         seiten+=motiv(i%2?"stern":"kristall",x(rand*.47),y,Math.min(1.3,rand/40)*(.7+zufall()*.45),i*12);
       }
-      for(let i=0;i<Math.min(44,Math.ceil(w/30));i++){
-        const groesse=1.5+zufall()*2.9;
-        schnee+=`<i class="flocke" style="left:${x(rand*(.22+zufall()*.5))}px;width:${groesse}px;height:${groesse}px;--hell:${.25+zufall()*.58};--dauer:${10+zufall()*14}s;--start:-${zufall()*24}s;--wind:${rand*(zufall()-.5)*.35}px"></i>`;
-      }
     }
-    feld.style.setProperty("--weg",(h+40)+"px");
-    feld.style.setProperty("--mitte",h*.48+"px");
     feld.innerHTML=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}">
       ${defs}
       <g opacity=".76">${seiten}</g>
       ${gruppe(0,0,a,girlande)}
       ${gruppe(0,h-unten,b,dorf)}
-    </svg>`+schnee;
+    </svg>`;
   }
   zeichnen();
   new ResizeObserver(zeichnen).observe(feld);
@@ -1358,3 +1341,6 @@ setInterval(fetchWeather, 10 * 60 * 1000);
 </script>
 </body>
 </html>
+
+
+
