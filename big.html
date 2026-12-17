@@ -439,12 +439,98 @@ body{
   .countdown{font-size:clamp(16px,5vw,24px);}
   .detail{font-size:clamp(16px,4.8vw,24px);}
 }
+
+/* Weihnachtsrahmen – für Logo und Status bleibt die Mitte frei. */
+html,body{height:auto;min-height:100%}
+body{overflow:auto;background-attachment:fixed}
+.screen{padding:clamp(8px,1.8vmin,22px)}
+.card{
+  --oben:clamp(62px,11svh,128px);
+  --unten:clamp(80px,15svh,180px);
+  --seite:clamp(20px,5vw,94px);
+  min-width:0;
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  min-height:calc(100svh - 2 * clamp(8px,1.8vmin,22px));
+  padding:var(--oben) var(--seite) var(--unten);
+  gap:clamp(10px,2.1svh,26px);
+  border-color:#cba25299;
+  background:
+    radial-gradient(ellipse at 50% 115%,#31555166,transparent 58%),
+    radial-gradient(ellipse at 50% 40%,#142e28,#0a1e1b 65%,#081713);
+  box-shadow:var(--shadow), inset 0 0 90px #0005;
+}
+.card::before{
+  content:"";position:absolute;inset:7px;z-index:-1;
+  border:1px solid #e6c58540;border-radius:22px;pointer-events:none;
+}
+#fest,#fest *{pointer-events:none;user-select:none}
+#fest{position:absolute;inset:0;z-index:-1;overflow:hidden}
+#fest svg{display:block;width:100%;height:100%}
+.funkeln{animation:glanz 3.8s ease-in-out infinite alternate}
+.zweit{animation-delay:-2.7s;animation-duration:4.7s}
+@keyframes glanz{from{opacity:.55}to{opacity:1}}
+.flocke{
+  position:absolute;top:-18px;border-radius:50%;background:#fffcef;
+  animation:schnee var(--dauer) linear var(--start) infinite;
+}
+@keyframes schnee{
+  0%{transform:translate(0,0);opacity:0}
+  12%,85%{opacity:var(--hell)}
+  48%{transform:translate(var(--wind),var(--mitte))}
+  100%{transform:translate(0,var(--weg));opacity:0}
+}
+.headerPanel{min-height:0;box-shadow:0 0 0 2px #dfbc74,0 12px 30px #0003}
+.logoWrap{padding:clamp(10px,1.5svh,18px) 24px}
+.logoWrap img{height:clamp(76px,13.2svh,144px)}
+.weatherPanel{padding:14px 20px}
+.statusHead{width:100%;container-type:inline-size}
+.bigStatus{font-size:min(10.2cqi,13.4svh,130px);white-space:nowrap;line-height:1.04}
+.clock{font-size:clamp(32px,min(5vw,7.3svh),72px)}
+.meta{gap:clamp(4px,.9svh,10px)}
+.date{font-size:clamp(17px,min(2vw,3.3svh),30px)}
+.holiday:empty{display:none}
+.holiday{min-height:0;color:#ffda90}
+.countdown{margin-top:0;font-size:clamp(19px,min(2.2vw,3.7svh),34px)}
+.countdown strong{white-space:nowrap}
+.detail{font-size:clamp(18px,min(2vw,3.5svh),34px);text-wrap:balance}
+@media(max-width:720px){
+  .card{--seite:clamp(14px,4vw,25px);--oben:clamp(55px,9svh,85px);--unten:clamp(72px,12svh,125px);gap:clamp(10px,2.2svh,20px)}
+  .headerPanel{border-radius:15px}
+  .logoWrap{padding:10px 12px}
+  .logoWrap img{height:clamp(55px,10svh,94px)}
+  .weatherPanel{padding:10px 14px}
+  .weatherNow{gap:12px}
+  .weatherContent{gap:4px}
+  .weatherIcon{width:48px;height:48px;font-size:29px;border-radius:13px}
+  .statusHead{gap:8px}
+  .liveDotBtn{width:16px;height:16px}
+  .bigStatus{font-size:min(10.15cqi,64px)}
+  .clock{font-size:clamp(28px,9vw,46px)}
+  .date{font-size:clamp(14px,4.35vw,22px)}
+  .countdown,.detail{font-size:clamp(16px,4.65vw,24px)}
+}
+@media(min-width:721px) and (max-height:620px){
+  .card{--oben:52px;--unten:65px;gap:8px}
+  .logoWrap img{height:62px}
+  .weatherPanel{padding:8px 14px}
+  .weatherIcon{width:54px;height:54px;font-size:30px}
+  .weatherMain{font-size:17px}
+  .weatherSub{font-size:13px}
+  .bigStatus{font-size:min(10cqi,12svh)}
+}
+@media(prefers-reduced-motion:reduce){
+  .funkeln,.liveDotBtn{animation:none!important}
+  .flocke{display:none}
+}
 </style>
 </head>
 
 <body>
 <div class="screen">
   <div class="card">
+    <div id="fest" aria-hidden="true"></div>
 
     <div class="topBar">
       <div class="headerPanel">
@@ -1071,334 +1157,204 @@ setInterval(renderStatus, 1000);
 setInterval(fetchWeather, 10 * 60 * 1000);
 
 </script>
-<!-- ==========================================
-     LIUTOGRAFIE – WEIHNACHTSDEKORATION
-     ========================================== -->
-
-<style>
-.card{
-  position:relative;
-  border-color:rgba(222,185,108,.32);
-  box-shadow:
-    0 30px 80px rgba(0,0,0,.55),
-    inset 0 0 60px rgba(255,200,100,.035),
-    0 0 35px rgba(255,200,100,.05);
-}
-
-.liutoChristmas{
-  position:absolute;
-  inset:0;
-  width:100%;
-  height:100%;
-  overflow:hidden;
-  border-radius:inherit;
-  pointer-events:none;
-  user-select:none;
-  z-index:2;
-}
-
-.liutoChristmas .goldGlow{
-  animation:liutoGlow 3.8s ease-in-out infinite alternate;
-}
-
-.liutoChristmas .goldGlow2{
-  animation:liutoGlow 4.7s ease-in-out infinite alternate-reverse;
-}
-
-@keyframes liutoGlow{
-  from{opacity:.42}
-  to{opacity:1}
-}
-
-.liutoChristmas .christmasTop{
-  transform-origin:50% 0%;
-  transform-box:view-box;
-}
-
-.liutoChristmas .christmasBottom{
-  transform-origin:50% 100%;
-  transform-box:view-box;
-}
-
-@media(max-width:720px){
-  .liutoChristmas .christmasTop,
-  .liutoChristmas .christmasBottom{
-    transform:scale(.52);
-  }
-}
-
-@media(prefers-reduced-motion:reduce){
-  .liutoChristmas .goldGlow,
-  .liutoChristmas .goldGlow2{
-    animation:none;
-  }
-}
-</style>
-
-<template id="liutoChristmasTemplate">
-
-<svg class="liutoChristmas"
-     xmlns="http://www.w3.org/2000/svg"
-     width="100%"
-     height="100%"
-     aria-hidden="true"
-     focusable="false">
-
-  <defs>
-
-    <!-- Warmweißes Licht -->
-
-    <radialGradient id="liutoLight">
-      <stop offset="0%" stop-color="#fffde5"/>
-      <stop offset="20%" stop-color="#ffe39a"
-            stop-opacity=".95"/>
-      <stop offset="55%" stop-color="#ffc44c"
-            stop-opacity=".35"/>
-      <stop offset="100%" stop-color="#ffb331"
-            stop-opacity="0"/>
-    </radialGradient>
-
-    <!-- Rote Weihnachtskugel -->
-
-    <radialGradient id="liutoRed" cx="30%" cy="25%" r="80%">
-      <stop offset="0%" stop-color="#ff9a94"/>
-      <stop offset="28%" stop-color="#e83c46"/>
-      <stop offset="65%" stop-color="#ab1025"/>
-      <stop offset="100%" stop-color="#560917"/>
-    </radialGradient>
-
-    <!-- Goldene Weihnachtskugel -->
-
-    <radialGradient id="liutoGold" cx="30%" cy="25%" r="80%">
-      <stop offset="0%" stop-color="#fffce1"/>
-      <stop offset="30%" stop-color="#f8d77f"/>
-      <stop offset="70%" stop-color="#bc862c"/>
-      <stop offset="100%" stop-color="#795019"/>
-    </radialGradient>
-
-    <!-- Glühbirne -->
-
-    <g id="liutoBulb">
-      <rect x="-2" y="0" width="4" height="4"
-            rx="1" fill="#806335"/>
-      <circle cx="0" cy="7" r="13"
-              fill="url(#liutoLight)"/>
-      <ellipse cx="0" cy="7" rx="2.8" ry="4"
-               fill="#fff5c3"/>
-      <ellipse cx="-.7" cy="6" rx="1" ry="2"
-               fill="#ffffff"/>
-    </g>
-
-    <!-- Rote Kugel -->
-
-    <g id="liutoBallRed">
-      <path d="M0 0 V5" stroke="#d8b568"/>
-      <rect x="-2.5" y="4" width="5" height="3"
-            rx="1" fill="#d8b568"/>
-      <circle cx="0" cy="13" r="7.5"
-              fill="url(#liutoRed)"/>
-      <path d="M-6 13 Q0 17 6 13"
-            fill="none" stroke="#ffda91"
-            stroke-width=".8" opacity=".8"/>
-      <ellipse cx="-2.6" cy="9.5"
-               rx="1.5" ry="2.2"
-               fill="white" opacity=".48"/>
-    </g>
-
-    <!-- Goldene Kugel -->
-
-    <g id="liutoBallGold">
-      <path d="M0 0 V5" stroke="#d8b568"/>
-      <rect x="-2.5" y="4" width="5" height="3"
-            rx="1" fill="#d8b568"/>
-      <circle cx="0" cy="13" r="7.5"
-              fill="url(#liutoGold)"/>
-      <ellipse cx="-2.6" cy="9.5"
-               rx="1.5" ry="2.2"
-               fill="white" opacity=".65"/>
-    </g>
-
-    <!-- Weihnachtsstern -->
-
-    <g id="liutoStar">
-      <path d="M0 -8 L2.1 -2.6 L7.6 -2.5
-               L3.2 1 L4.7 6.5 L0 3.4
-               L-4.7 6.5 L-3.2 1 L-7.6 -2.5
-               L-2.1 -2.6 Z"
-            fill="#f3d28a" stroke="#fff1c1"
-            stroke-width=".5"/>
-    </g>
-
-    <!-- Lichterkette -->
-
-    <pattern id="liutoGarland"
-             patternUnits="userSpaceOnUse"
-             width="240" height="40">
-
-      <path d="M0 2 Q120 34 240 2"
-            fill="none" stroke="#315943"
-            stroke-width="2.5"/>
-
-      <path d="M0 1 Q120 33 240 1"
-            fill="none" stroke="#89a47d"
-            stroke-width=".6"/>
-
-      <g class="goldGlow">
-        <use href="#liutoBulb" x="24" y="8"/>
-        <use href="#liutoBulb" x="150" y="17"/>
-      </g>
-
-      <g class="goldGlow2">
-        <use href="#liutoBulb" x="90" y="17"/>
-        <use href="#liutoBulb" x="216" y="8"/>
-      </g>
-
-      <use href="#liutoBallRed" x="60" y="14"/>
-      <use href="#liutoBallGold" x="180" y="14"/>
-
-      <path d="M120 18 V24"
-            stroke="#d8b568" stroke-width="1"/>
-
-      <use href="#liutoStar" x="120" y="30"/>
-
-    </pattern>
-
-    <!-- Verschneite Tanne -->
-
-    <g id="liutoTree">
-
-      <rect x="-1.5" y="-6" width="3" height="6"
-            fill="#345043"/>
-
-      <path d="M0 -29
-               L-6 -19 L-3 -19
-               L-9 -11 L-5 -11
-               L-12 -3 L12 -3
-               L5 -11 L9 -11
-               L3 -19 L6 -19 Z"
-            fill="#24533e"/>
-
-      <path d="M0 -29
-               L-6 -19 L-2 -21
-               L0 -20 L3 -21 L6 -19 Z"
-            fill="#e1eee8" opacity=".9"/>
-
-      <path d="M-9 -11 L-3 -19 L0 -17
-               L3 -19 L9 -11
-               L3 -14 L0 -13 L-4 -14 Z"
-            fill="#c6ded4" opacity=".75"/>
-
-      <path d="M-12 -3 L-5 -11 L0 -9
-               L5 -11 L12 -3
-               L5 -6 L0 -5 L-5 -6 Z"
-            fill="#d9eae2" opacity=".8"/>
-
-    </g>
-
-    <!-- Winterlandschaft -->
-
-    <pattern id="liutoForest"
-             patternUnits="userSpaceOnUse"
-             width="320" height="38">
-
-      <path d="M0 33
-               Q40 23 80 32
-               T160 31 T240 32 T320 33
-               V38 H0 Z"
-            fill="#52796a" opacity=".4"/>
-
-      <use href="#liutoTree"
-           transform="translate(22 36) scale(.72)"/>
-
-      <use href="#liutoTree"
-           transform="translate(42 35) scale(1.05)"/>
-
-      <use href="#liutoTree"
-           transform="translate(62 36) scale(.6)"/>
-
-      <use href="#liutoTree"
-           transform="translate(120 37) scale(.8)"/>
-
-      <use href="#liutoTree"
-           transform="translate(184 36) scale(.55)"/>
-
-      <use href="#liutoTree"
-           transform="translate(205 36) scale(1.12)"/>
-
-      <use href="#liutoTree"
-           transform="translate(226 36) scale(.76)"/>
-
-      <use href="#liutoTree"
-           transform="translate(290 37) scale(.85)"/>
-
-      <path d="M0 34
-               Q40 29 80 34
-               T160 34 T240 34 T320 34
-               V38 H0 Z"
-            fill="#e0eee9" opacity=".72"/>
-
-      <g fill="#e7fff8" opacity=".75">
-        <circle cx="10" cy="10" r="1"/>
-        <circle cx="75" cy="7" r="1.3"/>
-        <circle cx="95" cy="20" r=".8"/>
-        <circle cx="135" cy="12" r="1.2"/>
-        <circle cx="155" cy="25" r="1"/>
-        <circle cx="175" cy="6" r=".9"/>
-        <circle cx="241" cy="13" r="1.4"/>
-        <circle cx="265" cy="22" r=".8"/>
-        <circle cx="310" cy="8" r="1.1"/>
-      </g>
-
-      <g fill="#ffe2a0" class="goldGlow">
-        <circle cx="42" cy="19" r="1.4"/>
-        <circle cx="205" cy="15" r="1.3"/>
-        <circle cx="120" cy="23" r="1.1"/>
-        <circle cx="290" cy="22" r="1.1"/>
-      </g>
-
-    </pattern>
-
-  </defs>
-
-  <!-- Dekoration oben -->
-
-  <g class="christmasTop">
-    <rect x="-50%" y="0"
-          width="200%" height="40"
-          fill="url(#liutoGarland)"/>
-  </g>
-
-  <!-- Dekoration unten -->
-
-  <g class="christmasBottom">
-    <svg x="-50%" y="100%"
-         width="200%" height="38"
-         overflow="visible">
-      <g transform="translate(0 -38)">
-        <rect width="100%" height="38"
-              fill="url(#liutoForest)"/>
-      </g>
-    </svg>
-  </g>
-
-</svg>
-
-</template>
 
 <script>
+// Weihnachtsdekoration. Alle Grafiken entstehen direkt in der Seite.
 (() => {
-  const card = document.querySelector(".card");
-  const template = document.getElementById(
-    "liutoChristmasTemplate"
-  );
+  const feld = document.getElementById("fest");
+  const karte = feld.parentElement;
+  let letzteGroesse = "";
+  function zeichnen(){
+    const w = feld.clientWidth, h = feld.clientHeight;
+    if(!w || !h || letzteGroesse === w+"x"+h) return;
+    letzteGroesse = w+"x"+h;
+    const css = getComputedStyle(karte);
+    const oben = parseFloat(css.paddingTop);
+    const unten = parseFloat(css.paddingBottom);
+    const rand = parseFloat(css.paddingLeft);
+    let seed = 202612;
+    const zufall = () => (seed = seed * 16807 % 2147483647)/2147483647;
+    const folge = (n,f) => Array.from({length:n},(_,i)=>f(i)).join("");
+    const gruppe = (x,y,s,inhalt,d=0) =>
+      `<g transform="translate(${x} ${y}) rotate(${d}) scale(${s})">${inhalt}</g>`;
+    const motiv = (id,x,y,s=1,d=0) =>
+      `<use href="#${id}" transform="translate(${x} ${y}) rotate(${d}) scale(${s})"/>`;
+    const punkt = (x,y,r,c,a=1) =>
+      `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" opacity="${a}"/>`;
+    const pfad = (weg,c) => `<path d="${weg}" fill="${c}"/>`;
+    const linie = (weg,c,b=1) =>
+      `<path d="${weg}" fill="none" stroke="${c}" stroke-width="${b}" stroke-linecap="round"/>`;
+    const verlauf = (id,farben) =>
+      `<radialGradient id="${id}" cx=".29" cy=".24" r=".82">`+
+      farben.map((c,i)=>`<stop offset="${i/(farben.length-1)}" stop-color="${c}"/>`).join("")+
+      "</radialGradient>";
 
-  if(card && template && !card.querySelector(".liutoChristmas")){
-    card.appendChild(template.content.cloneNode(true));
+    // Tannennadeln, Christbaumkugeln, Samtschleife und Lämpchen
+    const nadeln = folge(18,i=>{
+      const x = i*1.65;
+      const l = 9-i*.28+zufall()*3;
+      return [-1,1].map(k=>linie(`M${x} 0 q5 ${k*l*.8} 12 ${k*l}`,
+        ["#1c5036","#346d48","#50835a","#87a36a","#245a40"][Math.floor(zufall()*5)],1.35)).join("");
+    });
+    const baum = folge(6,i=>{
+      const b=5+i*2.9,y=-54+i*7.9;
+      const z=`M0 ${y}l${-b} 13  ${b*.43} -2 ${b*.57} 2 ${b*.53} -2 ${b*.47} 2Z`;
+      return pfad(z,"currentColor")+
+        pfad(`M0 ${y}l${-b} 13 ${b*.6} -4 ${b*.4} 1 ${b*.45} -1 ${b*.55} 4Z`,"#b8d5d9")+
+        pfad(`M0 ${y}l${-b} 13 ${b*.7} -6 ${b*.3} 1Z`,"#f4fcff");
+    });
+    const defs = `<defs>
+      ${verlauf("rot",["#ffb29c","#e73842","#ab0c25","#5c081c"])}
+      ${verlauf("gold",["#ffffdb","#ffe19a","#d8993b","#77411a"])}
+      <radialGradient id="schein">
+        <stop stop-color="#fffddd"/>
+        <stop offset=".18" stop-color="#ffdc72" stop-opacity=".85"/>
+        <stop offset=".52" stop-color="#ffb02c" stop-opacity=".32"/>
+        <stop offset="1" stop-color="#ff9d20" stop-opacity="0"/>
+      </radialGradient>
+      <g id="zweig">${linie("M0 0H39","#48623d",2)}${nadeln}</g>
+      <g id="licht">${punkt(0,0,15,"url(#schein)")}${punkt(0,0,2.5,"#fffde6")}</g>
+      <g id="stern">
+        ${pfad("M0-10 2.7-3.5 9.6-3 4 1.4 6 8 0 4.4-6 8-4 1.4-9.6-3-2.7-3.5Z","#ffda80")}
+        ${pfad("M0-10 0 0-9.6-3-2.7-3.5Z M0 0 9.6-3 4 1.4 6 8Z","#fff2b7")}
+      </g>
+      <g id="kristall">
+        ${folge(6,i=>gruppe(0,0,1,linie("M0 0V-10 M-3-8L0-5 3-8","#fff6d8",1.3),60*i))}
+      </g>
+      <g id="schleife">
+        ${[-1,1].map(k=>`<g transform="scale(${k} 1)">
+          <path d="M0 0Q5 16 23 25L14 26 13 34Q4 28 0 0" fill="#a50823" stroke="#f59763" stroke-width=".7"/>
+          <path d="M0 0Q26-22 26-9T23 10Q18 14 0 0" fill="url(#rot)" stroke="#ffb36a" stroke-width=".8"/>
+          <path d="M2 1Q25-2 23 7Q20 11 2 1" fill="#730a1a"/>
+        </g>`).join("")}
+        <rect x="-5.5" y="-6" width="11" height="13" rx="4" fill="url(#rot)"/>
+      </g>
+      <g id="beeren">
+        ${punkt(-4,0,4,"url(#rot)")}${punkt(4,0,4,"url(#rot)")}${punkt(0,5,4,"url(#rot)")}
+      </g>
+      <g id="tanne"><path d="M0-12V0" stroke="#4e392d" stroke-width="3"/>${baum}</g>
+      <g id="fenster">
+        ${punkt(0,0,12,"url(#schein)",.7)}
+        <rect x="-4" y="-5" width="8" height="10" rx="1" fill="#ffe59a"/>
+        ${linie("M-4 0H4 M0-5V5","#9f5128",1)}
+      </g>
+    </defs>`;
+
+    // Die Girlande passt sich der Breite und Höhe der Anzeige an.
+    const a=oben/82, breite=w/a;
+    const n=Math.max(2,Math.round(breite/221)), abstand=breite/n;
+    const bogen=x=>10+13*Math.sin(Math.PI*x/abstand)**2;
+    let girlande=pfad(`M0 0H${breite}V13H0Z`,"#112e20");
+    girlande+=folge(Math.ceil(breite/11)+4,i=>{
+      const x=i*11-18,y=bogen(x);
+      return motiv("zweig",x,y,1.02,199+zufall()*26)+
+        motiv("zweig",x,y,.93,-32+zufall()*57)+motiv("zweig",x,y,.7,134+zufall()*40);
+    });
+    girlande+=folge(n,i=>{
+      const x=i*abstand;
+      let s=linie(`M${x} 18q${abstand/2} 40 ${abstand} 0`,"#dcb361",1.15);
+      for(let j=1;j<=3;j++){
+        const X=x+j*abstand/4, Y=j===2?60:47, r=j===2?14:10;
+        const farbe=(j+i)%2?"gold":"rot";
+        s+=linie(`M${X} ${bogen(X)}V${Y}`,"#ffdf89",1);
+        if(j===2 && i%3===1){
+          s+=motiv("stern",X,Y,1.65);
+        }else{
+          s+=`<rect x="${X-3.5}" y="${Y-r-4}" width="7" height="6" rx="1" fill="#e1b55c"/>`+
+            punkt(X,Y,r,`url(#${farbe})`)+
+            (farbe==="rot"?motiv("kristall",X,Y,r*.068):linie(`M${X-r*.87} ${Y}q${r*.87} ${r*.65} ${r*1.74} 0`,"#fff0bd",1.2))+
+            punkt(X-r*.42,Y-r*.48,r*.15,"#fff9e0",.82);
+        }
+      }
+      s+=folge(8,j=>{
+        const t=(j+.5)/8;
+        return `<g class="funkeln ${j%2?"zweit":""}">`+
+          motiv("licht",x+abstand*t,19+80*t*(1-t),.92)+"</g>";
+      });
+      return s+motiv("beeren",x+abstand*.36,17,.92)+motiv("beeren",x+abstand*.69,16,.91)+
+        (i ? motiv("schleife",x,22,.95) : "");
+    });
+
+    // Verschneite Häuser mit warmen Fenstern und beleuchtete Tannen
+    function haus(x,y,s,farbe){
+      return gruppe(x,y,s,
+        pfad("M-24 0V-26L0-46 24-26V0Z",farbe)+
+        pfad("M9-34V-48H16V-29Z","#913729")+
+        linie("M8-48H17","#fff",3)+
+        linie("M-29-24L0-48 29-24","#493227",8)+
+        linie("M-29-28L0-51 29-28","#f3fbff",7)+
+        pfad("M-5 0V-16H5V0Z","#412920")+
+        motiv("fenster",-15,-15,.94)+motiv("fenster",15,-15,.94)+motiv("fenster",0,-32,.75)+
+        folge(7,i=>punkt((i-3)*7,-32-Math.cos((i-3)*.51)*13,1.1,"#ffdd84"))
+      );
+    }
+    function festbaum(x,y,s){
+      return gruppe(x,y,s,motiv("tanne",0,0)+
+        folge(4,i=>{
+          const b=4+i*2.7;
+          return folge(3+i,j=>{
+            const t=j/(2+i);
+            return motiv("licht",b*(2*t-1),-38+8*i+Math.sin(t*Math.PI)*2,.41);
+          });
+        })+motiv("licht",0,-55,.91)+motiv("stern",0,-55,.62));
+    }
+    const b=unten/112, B=w/b;
+    let dorf=folge(Math.round(B/16),()=>punkt(zufall()*B,6+zufall()*72,zufall()*1.25+.4,"#fffde6",zufall()*.6+.22));
+    dorf+=pfad(`M0 75`+folge(Math.ceil(B/15)+1,i=>` L${15*i} ${67+10*Math.sin(i*.37)}`)+`V112H0Z`,"#355c60");
+    dorf+='<g color="#487573" opacity=".6">'+folge(Math.ceil(B/16)+1,i=>motiv("tanne",i*16,91,.38+zufall()*.47))+"</g>";
+    dorf+=pfad(`M0 92Q${B/4} 68 ${B/2} 88T${B} 87V112H0Z`,"#b8d5d9");
+    dorf+='<g color="#164437">';
+    const gruppen=Math.max(1,Math.round(B/430));
+    for(let i=0;i<gruppen;i++){
+      const x=(i+.5)*B/gruppen;
+      if(i%3===0){
+        dorf+=haus(x-53,89,.85,"#9d532e")+haus(x+53,92,.98,"#993a35")+
+          haus(x,95,1.32,"#b55b38")+motiv("tanne",x-81,98,.86)+motiv("tanne",x+85,98,.63);
+      }else if(i%3===1){
+        dorf+=motiv("tanne",x-82,88,.84)+haus(x-50,93,1.07,"#8a3827")+
+          haus(x+32,89,.87,"#c07142")+haus(x+70,94,1.03,"#693726")+festbaum(x-4,99,1.5);
+      }else{
+        dorf+=haus(x-52,92,1.14,"#7f412a")+motiv("tanne",x-23,98,1.05)+
+          haus(x+26,94,1.21,"#a63829")+motiv("tanne",x+72,98,.98)+motiv("tanne",x+86,98,.72);
+      }
+    }
+    for(let i=0;i<=gruppen;i++){
+      const x=i*B/gruppen;
+      for(const k of [-1,1]){
+        if(x+k*36<0 || x+k*36>B) continue;
+        dorf+=motiv("tanne",x+k*12,98,1.16)+motiv("tanne",x+k*55,98,.91)+
+          (k===1 || i===gruppen ? festbaum(x+k*32,100,1.45) : motiv("tanne",x+k*36,99,1.61));
+      }
+    }
+    dorf+="</g>";
+    dorf+=pfad("M0 99"+folge(Math.ceil(B/12)+1,i=>` L${12*i} ${96+4*Math.sin(i*.39)}`)+"V113H0Z","#f6fcff");
+    dorf+=pfad(`M0 102Q${B/4} 112 ${B/2} 104T${B} 105V113H0Z`,"#d4e8ec");
+
+    // Die Schneeflocken bleiben in den Randbereichen.
+    let seiten="",schnee="";
+    for(const links of [true,false]){
+      const x=t=>links?t:w-t;
+      for(let i=0;i<5;i++){
+        const y=oben+(h-oben-unten)*(i+.45)/5;
+        seiten+=motiv(i%2?"stern":"kristall",x(rand*.47),y,Math.min(1.3,rand/40)*(.7+zufall()*.45),i*12);
+      }
+      for(let i=0;i<Math.min(44,Math.ceil(w/30));i++){
+        const groesse=1.5+zufall()*2.9;
+        schnee+=`<i class="flocke" style="left:${x(rand*(.22+zufall()*.5))}px;width:${groesse}px;height:${groesse}px;--hell:${.25+zufall()*.58};--dauer:${10+zufall()*14}s;--start:-${zufall()*24}s;--wind:${rand*(zufall()-.5)*.35}px"></i>`;
+      }
+    }
+    feld.style.setProperty("--weg",(h+40)+"px");
+    feld.style.setProperty("--mitte",h*.48+"px");
+    feld.innerHTML=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}">
+      ${defs}
+      <g opacity=".76">${seiten}</g>
+      ${gruppe(0,0,a,girlande)}
+      ${gruppe(0,h-unten,b,dorf)}
+    </svg>`+schnee;
   }
+  zeichnen();
+  new ResizeObserver(zeichnen).observe(feld);
 })();
 </script>
-
-<!-- ENDE WEIHNACHTSDEKORATION -->
-
 </body>
 </html>
