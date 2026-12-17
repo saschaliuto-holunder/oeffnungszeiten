@@ -18,6 +18,7 @@
   --shadow:0 26px 70px rgba(0,0,0,.60);
   --radius:22px
 }
+
 *{box-sizing:border-box}
 html,body{height:100%}
 
@@ -246,19 +247,48 @@ header{
 }
 
 @keyframes pulseGreen{
-  0%{ transform:scale(1); box-shadow:0 0 0 0 rgba(46,229,157,.55); }
-  70%{ transform:scale(1.08); box-shadow:0 0 0 12px rgba(46,229,157,0); }
-  100%{ transform:scale(1); box-shadow:0 0 0 0 rgba(46,229,157,0); }
+  0%{
+    transform:scale(1);
+    box-shadow:0 0 0 0 rgba(46,229,157,.55);
+  }
+  70%{
+    transform:scale(1.08);
+    box-shadow:0 0 0 12px rgba(46,229,157,0);
+  }
+  100%{
+    transform:scale(1);
+    box-shadow:0 0 0 0 rgba(46,229,157,0);
+  }
 }
+
 @keyframes pulseYellow{
-  0%{ transform:scale(1); box-shadow:0 0 0 0 rgba(255,211,106,.55); }
-  70%{ transform:scale(1.08); box-shadow:0 0 0 12px rgba(255,211,106,0); }
-  100%{ transform:scale(1); box-shadow:0 0 0 0 rgba(255,211,106,0); }
+  0%{
+    transform:scale(1);
+    box-shadow:0 0 0 0 rgba(255,211,106,.55);
+  }
+  70%{
+    transform:scale(1.08);
+    box-shadow:0 0 0 12px rgba(255,211,106,0);
+  }
+  100%{
+    transform:scale(1);
+    box-shadow:0 0 0 0 rgba(255,211,106,0);
+  }
 }
+
 @keyframes pulseRed{
-  0%{ transform:scale(1); box-shadow:0 0 0 0 rgba(255,77,109,.55); }
-  70%{ transform:scale(1.08); box-shadow:0 0 0 12px rgba(255,77,109,0); }
-  100%{ transform:scale(1); box-shadow:0 0 0 0 rgba(255,77,109,0); }
+  0%{
+    transform:scale(1);
+    box-shadow:0 0 0 0 rgba(255,77,109,.55);
+  }
+  70%{
+    transform:scale(1.08);
+    box-shadow:0 0 0 12px rgba(255,77,109,0);
+  }
+  100%{
+    transform:scale(1);
+    box-shadow:0 0 0 0 rgba(255,77,109,0);
+  }
 }
 
 .metaCard{
@@ -382,7 +412,8 @@ header{
   margin-top:10px;
 }
 
-@media (max-width: 720px){
+@media (max-width:720px){
+
   body{
     display:block;
     place-items:unset;
@@ -445,6 +476,7 @@ header{
   }
 
   .day{font-size:12px}
+
   .hours{
     font-size:13px;
     line-height:1.35;
@@ -493,9 +525,11 @@ header{
 }
 </style>
 </head>
+
 <body>
 <div class="wrap">
   <div class="shell" id="appShell">
+
     <header>
       <div class="brand">
         <div class="logoCard">
@@ -508,16 +542,26 @@ header{
     </header>
 
     <div class="content">
+
       <div class="panel">
         <div class="list" id="hoursList"></div>
       </div>
 
       <div class="panel">
         <div class="statusCard">
+
           <div>
             <div class="statusHead">
-              <button class="liveDotBtn closed" id="liveDotBtn" aria-label="Vollbild umschalten" title="Vollbild"></button>
-              <div class="bigStatus closed" id="bigStatus">GESCHLOSSEN</div>
+              <button
+                class="liveDotBtn closed"
+                id="liveDotBtn"
+                aria-label="Vollbild umschalten"
+                title="Vollbild">
+              </button>
+
+              <div class="bigStatus closed" id="bigStatus">
+                GESCHLOSSEN
+              </div>
             </div>
 
             <div class="metaCard">
@@ -530,11 +574,15 @@ header{
 
             <div class="metaCard weatherCard" id="weatherCard">
               <div class="metaText">
-                <div class="weatherTitle">Wetter in Bad Nenndorf</div>
+                <div class="weatherTitle">
+                  Wetter in Bad Nenndorf
+                </div>
+
                 <div class="weatherMain">
                   <span id="weatherTemp">--°C</span>
                   <span id="weatherDesc">Wird geladen …</span>
                 </div>
+
                 <div class="weatherSub" id="weatherSub"></div>
               </div>
             </div>
@@ -548,16 +596,27 @@ header{
             <div><strong>Sascha Liuto</strong></div>
             <div>Fotograf</div>
             <div class="address">Am Thermalbad 1, 31542 Bad Nenndorf</div>
-            <div class="contactGap"><a href="tel:05723917979">05723 / 917979</a></div>
-            <div><a href="mailto:saschaliuto@gmail.com">saschaliuto@gmail.com</a></div>
+            <div class="contactGap">
+              <a href="tel:05723917979">05723 / 917979</a>
+            </div>
+            <div>
+              <a href="mailto:saschaliuto@gmail.com">saschaliuto@gmail.com</a>
+            </div>
           </div>
+
         </div>
       </div>
+
     </div>
   </div>
 </div>
 
 <script>
+
+// ==========================================
+// REGULÄRE ÖFFNUNGSZEITEN
+// ==========================================
+
 const schedule = {
   0: [],
   1: [["09:00","13:00"],["15:00","18:30"]],
@@ -568,7 +627,33 @@ const schedule = {
   6: [["09:00","12:00"]]
 };
 
-const dayNames = ["Sonntag","Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag"];
+// ==========================================
+// SONDERÖFFNUNGSZEITEN WEIHNACHTEN 2026
+// UND JAHRESWECHSEL 2026 / 2027
+//
+// [] bedeutet ganztägig geschlossen.
+// ==========================================
+
+const specialSchedule = {
+  "2026-12-24": [["09:00","12:00"]],
+  "2026-12-28": [],
+  "2026-12-29": [],
+  "2026-12-30": [],
+  "2026-12-31": [],
+  "2027-01-02": []
+};
+
+// ==========================================
+
+const dayNames = [
+  "Sonntag",
+  "Montag",
+  "Dienstag",
+  "Mittwoch",
+  "Donnerstag",
+  "Freitag",
+  "Samstag"
+];
 
 function toMinutes(hhmm){
   const h = parseInt(hhmm.slice(0,2),10);
@@ -580,6 +665,7 @@ function ymd(date){
   const y = date.getFullYear();
   const m = String(date.getMonth() + 1).padStart(2,"0");
   const d = String(date.getDate()).padStart(2,"0");
+
   return `${y}-${m}-${d}`;
 }
 
@@ -590,11 +676,11 @@ function formatCountdown(ms){
   const minutes = Math.floor((totalSec % 3600) / 60);
   const seconds = totalSec % 60;
 
-  if(days > 0){
-    return `${days}T ${String(hours).padStart(2,"0")}:${String(minutes).padStart(2,"0")}:${String(seconds).padStart(2,"0")}`;
-  }
+  const time = [hours,minutes,seconds]
+    .map(n => String(n).padStart(2,"0"))
+    .join(":");
 
-  return `${String(hours).padStart(2,"0")}:${String(minutes).padStart(2,"0")}:${String(seconds).padStart(2,"0")}`;
+  return days > 0 ? `${days}T ${time}` : time;
 }
 
 function easterSunday(year){
@@ -613,17 +699,19 @@ function easterSunday(year){
   const month = Math.floor((h + l - 7 * m + 114) / 31);
   const day = ((h + l - 7 * m + 114) % 31) + 1;
 
-  const dt = new Date(year, month - 1, day);
-  dt.setHours(0,0,0,0);
-  return dt;
+  return new Date(year, month - 1, day);
 }
 
 function addDays(date, n){
   const d = new Date(date);
+
   d.setDate(d.getDate() + n);
   d.setHours(0,0,0,0);
+
   return d;
 }
+
+// Gesetzliche Feiertage in Niedersachsen
 
 function holidaysNDS(year){
   const map = new Map();
@@ -636,6 +724,7 @@ function holidaysNDS(year){
   map.set(`${year}-12-26`, "2. Weihnachtstag");
 
   const easter = easterSunday(year);
+
   map.set(ymd(addDays(easter, -2)), "Karfreitag");
   map.set(ymd(addDays(easter, 1)), "Ostermontag");
   map.set(ymd(addDays(easter, 39)), "Christi Himmelfahrt");
@@ -644,91 +733,102 @@ function holidaysNDS(year){
   return map;
 }
 
+const holidayCache = new Map();
+
 function holidayName(date){
-  return holidaysNDS(date.getFullYear()).get(ymd(date)) || null;
+  const year = date.getFullYear();
+
+  if(!holidayCache.has(year)){
+    holidayCache.set(year, holidaysNDS(year));
+  }
+
+  return holidayCache.get(year).get(ymd(date)) || null;
+}
+
+// Öffnungszeiten für das jeweilige Datum ermitteln
+
+function slotsForDate(date){
+
+  if(holidayName(date)){
+    return [];
+  }
+
+  return specialSchedule[ymd(date)] ?? schedule[date.getDay()];
 }
 
 function updateClock(now){
-  document.getElementById("digitalClock").textContent = now.toLocaleTimeString("de-DE", {
-    hour:"2-digit",
-    minute:"2-digit",
-    second:"2-digit"
-  });
+
+  document.getElementById("digitalClock").textContent =
+    now.toLocaleTimeString("de-DE", {
+      hour:"2-digit",
+      minute:"2-digit",
+      second:"2-digit"
+    });
 }
 
-function statusNow(now){
-  const hol = holidayName(now);
-  if(hol){
-    return { state:"closed", holiday:hol };
-  }
+// Aktuellen Öffnungsstatus ermitteln
 
-  const day = now.getDay();
+function statusNow(now){
+
   const minutes = now.getHours() * 60 + now.getMinutes();
-  const slots = schedule[day] || [];
+  const slots = slotsForDate(now);
 
   for(let idx = 0; idx < slots.length; idx++){
+
     const [start, end] = slots[idx];
-    const s = toMinutes(start);
-    const e = toMinutes(end);
 
-    if(minutes >= s && minutes < e){
-      const nextSlot = slots[idx + 1];
-      if(nextSlot){
-        return { state:"open", until:end, resumesAt:nextSlot[0] };
-      }
-      return { state:"open", until:end };
+    if(minutes < toMinutes(start)){
+
+      return idx === 0
+        ? { state:"closed" }
+        : { state:"pause", resumesAt:start };
     }
-  }
 
-  if(slots.length >= 2){
-    const firstEnd = toMinutes(slots[0][1]);
-    const secondStart = toMinutes(slots[1][0]);
+    if(minutes < toMinutes(end)){
 
-    if(minutes >= firstEnd && minutes < secondStart){
-      return { state:"pause", resumesAt:slots[1][0] };
+      const nextSlot = slots[idx + 1];
+
+      if(nextSlot){
+        return {
+          state:"open",
+          until:end,
+          resumesAt:nextSlot[0]
+        };
+      }
+
+      return {
+        state:"open",
+        until:end
+      };
     }
   }
 
   return { state:"closed" };
 }
 
+// Nächsten tatsächlichen Öffnungstermin berechnen
+
 function nextOpeningDate(now){
+
   for(let add = 0; add <= 14; add++){
-    const d = new Date(now);
-    d.setDate(now.getDate() + add);
-    d.setHours(0,0,0,0);
 
-    if(holidayName(d)) continue;
+    const date = addDays(now, add);
 
-    const dow = d.getDay();
-    const slots = schedule[dow] || [];
-    if(!slots.length) continue;
+    for(const [start] of slotsForDate(date)){
 
-    if(add === 0){
-      const curMin = now.getHours() * 60 + now.getMinutes();
+      const minutes = toMinutes(start);
+      const opening = new Date(date);
 
-      for(const [start] of slots){
-        if(toMinutes(start) > curMin){
-          const n = new Date(now);
-          n.setHours(
-            parseInt(start.slice(0,2),10),
-            parseInt(start.slice(3,5),10),
-            0,
-            0
-          );
-          return n;
-        }
-      }
-    } else {
-      const [start] = slots[0];
-      const n = new Date(d);
-      n.setHours(
-        parseInt(start.slice(0,2),10),
-        parseInt(start.slice(3,5),10),
+      opening.setHours(
+        Math.floor(minutes / 60),
+        minutes % 60,
         0,
         0
       );
-      return n;
+
+      if(opening > now){
+        return opening;
+      }
     }
   }
 
@@ -736,138 +836,218 @@ function nextOpeningDate(now){
 }
 
 function getStartOfWeekMonday(baseDate){
-  const d = new Date(baseDate);
-  d.setHours(0,0,0,0);
-  const day = d.getDay();
-  const diff = day === 0 ? -6 : 1 - day;
-  d.setDate(d.getDate() + diff);
-  return d;
+
+  const day = baseDate.getDay();
+
+  return addDays(
+    baseDate,
+    day === 0 ? -6 : 1 - day
+  );
 }
 
+// Wochenübersicht erstellen
+
 function renderWeek(){
+
   const now = new Date();
   const list = document.getElementById("hoursList");
+
   list.innerHTML = "";
 
   const monday = getStartOfWeekMonday(now);
 
   for(let i = 0; i < 7; i++){
-    const targetDate = new Date(monday);
-    targetDate.setDate(monday.getDate() + i);
 
+    const targetDate = addDays(monday, i);
     const weekday = targetDate.getDay();
 
     const row = document.createElement("div");
-    row.className = "row" + (ymd(targetDate) === ymd(now) ? " today" : "");
+
+    row.className =
+      "row" + (ymd(targetDate) === ymd(now) ? " today" : "");
 
     const dayEl = document.createElement("div");
+
     dayEl.className = "day";
     dayEl.textContent = dayNames[weekday];
 
     const hoursEl = document.createElement("div");
+
     hoursEl.className = "hours";
 
     const hol = holidayName(targetDate);
+    const slots = slotsForDate(targetDate);
+
+    // Feiertage und Sonderöffnungszeiten gelb markieren
+
+    if(hol || ymd(targetDate) in specialSchedule){
+      hoursEl.classList.add("holiday");
+    }
 
     if(hol){
-      hoursEl.classList.add("holiday");
-      hoursEl.textContent = `geschlossen (Feiertag: ${hol})`;
+
+      hoursEl.textContent =
+        `geschlossen (Feiertag: ${hol})`;
+
     } else {
-      hoursEl.textContent = schedule[weekday].length
-        ? schedule[weekday].map(slot => `${slot[0]}–${slot[1]}`).join(" · ")
+
+      hoursEl.textContent = slots.length
+        ? slots.map(slot => `${slot[0]}–${slot[1]}`).join(" · ")
         : "geschlossen";
     }
 
     row.appendChild(dayEl);
     row.appendChild(hoursEl);
+
     list.appendChild(row);
   }
 }
 
 function setLiveDot(state){
+
   const btn = document.getElementById("liveDotBtn");
+
   btn.className = `liveDotBtn ${state}`;
 }
 
+// Live-Status und Countdown aktualisieren
+
 function renderStatus(){
+
   const now = new Date();
 
   updateClock(now);
 
-  document.getElementById("date").textContent = now.toLocaleDateString("de-DE", {
-    weekday:"long",
-    day:"2-digit",
-    month:"long",
-    year:"numeric"
-  });
+  document.getElementById("date").textContent =
+    now.toLocaleDateString("de-DE", {
+      weekday:"long",
+      day:"2-digit",
+      month:"long",
+      year:"numeric"
+    });
 
   const todayHol = holidayName(now);
   const holidayLine = document.getElementById("holidayLine");
 
   if(todayHol){
+
     holidayLine.style.display = "block";
-    holidayLine.innerHTML = `Feiertag: <strong>${todayHol}</strong>`;
+
+    holidayLine.innerHTML =
+      `Feiertag: <strong>${todayHol}</strong>`;
+
   } else {
+
     holidayLine.style.display = "none";
     holidayLine.textContent = "";
   }
 
   const st = statusNow(now);
+
   const big = document.getElementById("bigStatus");
   const detail = document.getElementById("detail");
   const cd = document.getElementById("countdown");
 
-  const prefix = todayHol ? `Heute: ${todayHol} · ` : "";
+  const prefix = todayHol
+    ? `Heute: ${todayHol} · `
+    : "";
+
+  // GEÖFFNET
 
   if(st.state === "open"){
+
     setLiveDot("open");
+
     big.textContent = "GEÖFFNET";
     big.className = "bigStatus open";
+
     cd.style.display = "none";
 
     if(st.resumesAt){
-      detail.textContent = `Heute bis ${st.until} Uhr · ab ${st.resumesAt} Uhr wieder geöffnet`;
+
+      detail.textContent =
+        `Heute bis ${st.until} Uhr · ab ${st.resumesAt} Uhr wieder geöffnet`;
+
     } else {
-      detail.textContent = `Heute bis ${st.until} Uhr`;
+
+      detail.textContent =
+        `Heute bis ${st.until} Uhr`;
     }
+
     return;
   }
 
+  // MITTAGSPAUSE
+
   if(st.state === "pause"){
+
     setLiveDot("pause");
+
     big.textContent = "MITTAGSPAUSE";
     big.className = "bigStatus pause";
 
     const resumeMin = toMinutes(st.resumesAt);
     const resume = new Date(now);
-    resume.setHours(Math.floor(resumeMin / 60), resumeMin % 60, 0, 0);
+
+    resume.setHours(
+      Math.floor(resumeMin / 60),
+      resumeMin % 60,
+      0,
+      0
+    );
 
     cd.style.display = "block";
-    cd.innerHTML = `Öffnet wieder in <strong>${formatCountdown(resume - now)}</strong>`;
-    detail.textContent = `Heute ab ${st.resumesAt} Uhr wieder geöffnet`;
+
+    cd.innerHTML =
+      `Öffnet wieder in <strong>${formatCountdown(resume - now)}</strong>`;
+
+    detail.textContent =
+      `Heute ab ${st.resumesAt} Uhr wieder geöffnet`;
+
     return;
   }
 
+  // GESCHLOSSEN
+
   setLiveDot("closed");
+
   big.textContent = "GESCHLOSSEN";
   big.className = "bigStatus closed";
 
   const next = nextOpeningDate(now);
 
   if(next){
+
     const hh = String(next.getHours()).padStart(2,"0");
     const mm = String(next.getMinutes()).padStart(2,"0");
 
+    const dateText = next.toLocaleDateString("de-DE", {
+      day:"2-digit",
+      month:"2-digit",
+      year:"numeric"
+    });
+
     cd.style.display = "block";
-    cd.innerHTML = `Öffnet in <strong>${formatCountdown(next - now)}</strong>`;
-    detail.textContent = `${prefix}Nächste Öffnung: ${dayNames[next.getDay()]} ${hh}:${mm} Uhr`;
+
+    cd.innerHTML =
+      `Öffnet in <strong>${formatCountdown(next - now)}</strong>`;
+
+    detail.textContent =
+      `${prefix}Nächste Öffnung: ${dayNames[next.getDay()]}, ${dateText} um ${hh}:${mm} Uhr`;
+
   } else {
+
     cd.style.display = "none";
-    detail.textContent = `${prefix}Derzeit geschlossen`;
+
+    detail.textContent =
+      `${prefix}Derzeit geschlossen`;
   }
 }
 
+// Wetterdaten
+
 function weatherCodeToGerman(code){
+
   const map = {
     0: "Klar",
     1: "Überwiegend klar",
@@ -898,10 +1078,12 @@ function weatherCodeToGerman(code){
     96: "Gewitter mit leichtem Hagel",
     99: "Gewitter mit starkem Hagel"
   };
+
   return map[code] || "Unbekannt";
 }
 
 async function loadWeather(){
+
   const tempEl = document.getElementById("weatherTemp");
   const descEl = document.getElementById("weatherDesc");
   const subEl = document.getElementById("weatherSub");
@@ -909,6 +1091,7 @@ async function loadWeather(){
   if(!tempEl || !descEl || !subEl) return;
 
   try{
+
     const lat = 52.337;
     const lon = 9.379;
 
@@ -920,13 +1103,20 @@ async function loadWeather(){
       `&wind_speed_unit=kmh` +
       `&timezone=Europe%2FBerlin`;
 
-    const res = await fetch(url, { cache: "no-store" });
-    if(!res.ok) throw new Error(`HTTP ${res.status}`);
+    const res = await fetch(url, {
+      cache:"no-store"
+    });
+
+    if(!res.ok){
+      throw new Error(`HTTP ${res.status}`);
+    }
 
     const data = await res.json();
     const current = data.current;
 
-    if(!current) throw new Error("Keine Wetterdaten erhalten");
+    if(!current){
+      throw new Error("Keine Wetterdaten erhalten");
+    }
 
     const temp = Math.round(current.temperature_2m);
     const feels = Math.round(current.apparent_temperature);
@@ -935,9 +1125,14 @@ async function loadWeather(){
 
     tempEl.textContent = `${temp}°C`;
     descEl.textContent = desc;
-    subEl.textContent = `Gefühlt ${feels}°C · Wind ${wind} km/h`;
+
+    subEl.textContent =
+      `Gefühlt ${feels}°C · Wind ${wind} km/h`;
+
   } catch(err){
+
     console.error("Wetter konnte nicht geladen werden:", err);
+
     tempEl.textContent = "--°C";
     descEl.textContent = "Wetter nicht verfügbar";
     subEl.textContent = "";
@@ -949,26 +1144,41 @@ function renderAll(){
   renderStatus();
 }
 
+// Vollbildmodus
+
 async function toggleFullscreen(){
+
   try{
+
     if(!document.fullscreenElement){
+
       await document.documentElement.requestFullscreen();
+
     } else {
+
       await document.exitFullscreen();
     }
+
   } catch(err){
+
     console.error("Vollbild fehlgeschlagen:", err);
   }
 }
 
-document.getElementById("liveDotBtn").addEventListener("click", toggleFullscreen);
+document.getElementById("liveDotBtn")
+  .addEventListener("click", toggleFullscreen);
+
+// Initialisierung
 
 renderAll();
 loadWeather();
 
+// Automatische Aktualisierung
+
 setInterval(renderStatus, 1000);
 setInterval(renderWeek, 60000);
 setInterval(loadWeather, 600000);
+
 </script>
 </body>
 </html>
