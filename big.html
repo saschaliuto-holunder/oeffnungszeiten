@@ -1071,5 +1071,334 @@ setInterval(renderStatus, 1000);
 setInterval(fetchWeather, 10 * 60 * 1000);
 
 </script>
+<!-- ==========================================
+     LIUTOGRAFIE – WEIHNACHTSDEKORATION
+     ========================================== -->
+
+<style>
+.card{
+  position:relative;
+  border-color:rgba(222,185,108,.32);
+  box-shadow:
+    0 30px 80px rgba(0,0,0,.55),
+    inset 0 0 60px rgba(255,200,100,.035),
+    0 0 35px rgba(255,200,100,.05);
+}
+
+.liutoChristmas{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  overflow:hidden;
+  border-radius:inherit;
+  pointer-events:none;
+  user-select:none;
+  z-index:2;
+}
+
+.liutoChristmas .goldGlow{
+  animation:liutoGlow 3.8s ease-in-out infinite alternate;
+}
+
+.liutoChristmas .goldGlow2{
+  animation:liutoGlow 4.7s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes liutoGlow{
+  from{opacity:.42}
+  to{opacity:1}
+}
+
+.liutoChristmas .christmasTop{
+  transform-origin:50% 0%;
+  transform-box:view-box;
+}
+
+.liutoChristmas .christmasBottom{
+  transform-origin:50% 100%;
+  transform-box:view-box;
+}
+
+@media(max-width:720px){
+  .liutoChristmas .christmasTop,
+  .liutoChristmas .christmasBottom{
+    transform:scale(.52);
+  }
+}
+
+@media(prefers-reduced-motion:reduce){
+  .liutoChristmas .goldGlow,
+  .liutoChristmas .goldGlow2{
+    animation:none;
+  }
+}
+</style>
+
+<template id="liutoChristmasTemplate">
+
+<svg class="liutoChristmas"
+     xmlns="http://www.w3.org/2000/svg"
+     width="100%"
+     height="100%"
+     aria-hidden="true"
+     focusable="false">
+
+  <defs>
+
+    <!-- Warmweißes Licht -->
+
+    <radialGradient id="liutoLight">
+      <stop offset="0%" stop-color="#fffde5"/>
+      <stop offset="20%" stop-color="#ffe39a"
+            stop-opacity=".95"/>
+      <stop offset="55%" stop-color="#ffc44c"
+            stop-opacity=".35"/>
+      <stop offset="100%" stop-color="#ffb331"
+            stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Rote Weihnachtskugel -->
+
+    <radialGradient id="liutoRed" cx="30%" cy="25%" r="80%">
+      <stop offset="0%" stop-color="#ff9a94"/>
+      <stop offset="28%" stop-color="#e83c46"/>
+      <stop offset="65%" stop-color="#ab1025"/>
+      <stop offset="100%" stop-color="#560917"/>
+    </radialGradient>
+
+    <!-- Goldene Weihnachtskugel -->
+
+    <radialGradient id="liutoGold" cx="30%" cy="25%" r="80%">
+      <stop offset="0%" stop-color="#fffce1"/>
+      <stop offset="30%" stop-color="#f8d77f"/>
+      <stop offset="70%" stop-color="#bc862c"/>
+      <stop offset="100%" stop-color="#795019"/>
+    </radialGradient>
+
+    <!-- Glühbirne -->
+
+    <g id="liutoBulb">
+      <rect x="-2" y="0" width="4" height="4"
+            rx="1" fill="#806335"/>
+      <circle cx="0" cy="7" r="13"
+              fill="url(#liutoLight)"/>
+      <ellipse cx="0" cy="7" rx="2.8" ry="4"
+               fill="#fff5c3"/>
+      <ellipse cx="-.7" cy="6" rx="1" ry="2"
+               fill="#ffffff"/>
+    </g>
+
+    <!-- Rote Kugel -->
+
+    <g id="liutoBallRed">
+      <path d="M0 0 V5" stroke="#d8b568"/>
+      <rect x="-2.5" y="4" width="5" height="3"
+            rx="1" fill="#d8b568"/>
+      <circle cx="0" cy="13" r="7.5"
+              fill="url(#liutoRed)"/>
+      <path d="M-6 13 Q0 17 6 13"
+            fill="none" stroke="#ffda91"
+            stroke-width=".8" opacity=".8"/>
+      <ellipse cx="-2.6" cy="9.5"
+               rx="1.5" ry="2.2"
+               fill="white" opacity=".48"/>
+    </g>
+
+    <!-- Goldene Kugel -->
+
+    <g id="liutoBallGold">
+      <path d="M0 0 V5" stroke="#d8b568"/>
+      <rect x="-2.5" y="4" width="5" height="3"
+            rx="1" fill="#d8b568"/>
+      <circle cx="0" cy="13" r="7.5"
+              fill="url(#liutoGold)"/>
+      <ellipse cx="-2.6" cy="9.5"
+               rx="1.5" ry="2.2"
+               fill="white" opacity=".65"/>
+    </g>
+
+    <!-- Weihnachtsstern -->
+
+    <g id="liutoStar">
+      <path d="M0 -8 L2.1 -2.6 L7.6 -2.5
+               L3.2 1 L4.7 6.5 L0 3.4
+               L-4.7 6.5 L-3.2 1 L-7.6 -2.5
+               L-2.1 -2.6 Z"
+            fill="#f3d28a" stroke="#fff1c1"
+            stroke-width=".5"/>
+    </g>
+
+    <!-- Lichterkette -->
+
+    <pattern id="liutoGarland"
+             patternUnits="userSpaceOnUse"
+             width="240" height="40">
+
+      <path d="M0 2 Q120 34 240 2"
+            fill="none" stroke="#315943"
+            stroke-width="2.5"/>
+
+      <path d="M0 1 Q120 33 240 1"
+            fill="none" stroke="#89a47d"
+            stroke-width=".6"/>
+
+      <g class="goldGlow">
+        <use href="#liutoBulb" x="24" y="8"/>
+        <use href="#liutoBulb" x="150" y="17"/>
+      </g>
+
+      <g class="goldGlow2">
+        <use href="#liutoBulb" x="90" y="17"/>
+        <use href="#liutoBulb" x="216" y="8"/>
+      </g>
+
+      <use href="#liutoBallRed" x="60" y="14"/>
+      <use href="#liutoBallGold" x="180" y="14"/>
+
+      <path d="M120 18 V24"
+            stroke="#d8b568" stroke-width="1"/>
+
+      <use href="#liutoStar" x="120" y="30"/>
+
+    </pattern>
+
+    <!-- Verschneite Tanne -->
+
+    <g id="liutoTree">
+
+      <rect x="-1.5" y="-6" width="3" height="6"
+            fill="#345043"/>
+
+      <path d="M0 -29
+               L-6 -19 L-3 -19
+               L-9 -11 L-5 -11
+               L-12 -3 L12 -3
+               L5 -11 L9 -11
+               L3 -19 L6 -19 Z"
+            fill="#24533e"/>
+
+      <path d="M0 -29
+               L-6 -19 L-2 -21
+               L0 -20 L3 -21 L6 -19 Z"
+            fill="#e1eee8" opacity=".9"/>
+
+      <path d="M-9 -11 L-3 -19 L0 -17
+               L3 -19 L9 -11
+               L3 -14 L0 -13 L-4 -14 Z"
+            fill="#c6ded4" opacity=".75"/>
+
+      <path d="M-12 -3 L-5 -11 L0 -9
+               L5 -11 L12 -3
+               L5 -6 L0 -5 L-5 -6 Z"
+            fill="#d9eae2" opacity=".8"/>
+
+    </g>
+
+    <!-- Winterlandschaft -->
+
+    <pattern id="liutoForest"
+             patternUnits="userSpaceOnUse"
+             width="320" height="38">
+
+      <path d="M0 33
+               Q40 23 80 32
+               T160 31 T240 32 T320 33
+               V38 H0 Z"
+            fill="#52796a" opacity=".4"/>
+
+      <use href="#liutoTree"
+           transform="translate(22 36) scale(.72)"/>
+
+      <use href="#liutoTree"
+           transform="translate(42 35) scale(1.05)"/>
+
+      <use href="#liutoTree"
+           transform="translate(62 36) scale(.6)"/>
+
+      <use href="#liutoTree"
+           transform="translate(120 37) scale(.8)"/>
+
+      <use href="#liutoTree"
+           transform="translate(184 36) scale(.55)"/>
+
+      <use href="#liutoTree"
+           transform="translate(205 36) scale(1.12)"/>
+
+      <use href="#liutoTree"
+           transform="translate(226 36) scale(.76)"/>
+
+      <use href="#liutoTree"
+           transform="translate(290 37) scale(.85)"/>
+
+      <path d="M0 34
+               Q40 29 80 34
+               T160 34 T240 34 T320 34
+               V38 H0 Z"
+            fill="#e0eee9" opacity=".72"/>
+
+      <g fill="#e7fff8" opacity=".75">
+        <circle cx="10" cy="10" r="1"/>
+        <circle cx="75" cy="7" r="1.3"/>
+        <circle cx="95" cy="20" r=".8"/>
+        <circle cx="135" cy="12" r="1.2"/>
+        <circle cx="155" cy="25" r="1"/>
+        <circle cx="175" cy="6" r=".9"/>
+        <circle cx="241" cy="13" r="1.4"/>
+        <circle cx="265" cy="22" r=".8"/>
+        <circle cx="310" cy="8" r="1.1"/>
+      </g>
+
+      <g fill="#ffe2a0" class="goldGlow">
+        <circle cx="42" cy="19" r="1.4"/>
+        <circle cx="205" cy="15" r="1.3"/>
+        <circle cx="120" cy="23" r="1.1"/>
+        <circle cx="290" cy="22" r="1.1"/>
+      </g>
+
+    </pattern>
+
+  </defs>
+
+  <!-- Dekoration oben -->
+
+  <g class="christmasTop">
+    <rect x="-50%" y="0"
+          width="200%" height="40"
+          fill="url(#liutoGarland)"/>
+  </g>
+
+  <!-- Dekoration unten -->
+
+  <g class="christmasBottom">
+    <svg x="-50%" y="100%"
+         width="200%" height="38"
+         overflow="visible">
+      <g transform="translate(0 -38)">
+        <rect width="100%" height="38"
+              fill="url(#liutoForest)"/>
+      </g>
+    </svg>
+  </g>
+
+</svg>
+
+</template>
+
+<script>
+(() => {
+  const card = document.querySelector(".card");
+  const template = document.getElementById(
+    "liutoChristmasTemplate"
+  );
+
+  if(card && template && !card.querySelector(".liutoChristmas")){
+    card.appendChild(template.content.cloneNode(true));
+  }
+})();
+</script>
+
+<!-- ENDE WEIHNACHTSDEKORATION -->
+
 </body>
 </html>
