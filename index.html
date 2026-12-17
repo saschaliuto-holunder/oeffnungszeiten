@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Öffnungszeiten – Liutografie</title>
+
 <style>
 :root{
   --bg0:#070a08;
@@ -16,27 +17,39 @@
   --pause:#ffd36a;
   --info:#7dcfff;
   --shadow:0 26px 70px rgba(0,0,0,.60);
-  --radius:22px
+  --radius:22px;
 }
 
 *{box-sizing:border-box}
-html,body{height:100%}
+
+html{
+  min-height:100%;
+}
 
 body{
   margin:0;
+  min-height:100vh;
+  min-height:100svh;
   font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
   background:
     radial-gradient(900px 650px at 20% 0%, rgba(46,229,157,.15), transparent 60%),
     radial-gradient(850px 650px at 85% 10%, rgba(255,77,109,.10), transparent 60%),
     linear-gradient(180deg,var(--bg0),var(--bg1));
+  background-attachment:fixed;
   color:var(--text);
   display:grid;
   place-items:center;
   padding:16px;
-  overflow:hidden
+  overflow-x:hidden;
+  overflow-y:auto;
 }
 
-.wrap{width:min(1000px,100%)}
+.wrap{
+  width:min(1000px,100%);
+  min-width:0;
+  position:relative;
+  z-index:1;
+}
 
 .shell{
   position:relative;
@@ -45,9 +58,8 @@ body{
   border-radius:var(--radius);
   box-shadow:var(--shadow);
   overflow:hidden;
-  max-height:calc(100svh - 32px);
   display:flex;
-  flex-direction:column
+  flex-direction:column;
 }
 
 header{
@@ -104,33 +116,23 @@ header{
   grid-template-columns:1.15fr .85fr;
   border-top:1px solid var(--line);
   flex:1;
-  min-height:0
-}
-
-@media(max-width:820px){
-  .content{grid-template-columns:1fr}
+  min-height:0;
 }
 
 .panel{
   padding:16px 20px;
-  min-height:0
+  min-height:0;
+  min-width:0;
 }
 
 .panel+.panel{
-  border-left:1px solid var(--line)
-}
-
-@media(max-width:820px){
-  .panel+.panel{
-    border-left:none;
-    border-top:1px solid var(--line)
-  }
+  border-left:1px solid var(--line);
 }
 
 .list{
   display:flex;
   flex-direction:column;
-  gap:8px
+  gap:8px;
 }
 
 .row{
@@ -139,33 +141,33 @@ header{
   gap:12px;
   padding:10px 12px;
   border-radius:14px;
-  background:rgba(0,0,0,.15)
+  background:rgba(0,0,0,.15);
 }
 
 .row.today{
   border:1px solid rgba(46,229,157,.5);
-  background:rgba(46,229,157,.12)
+  background:rgba(46,229,157,.12);
 }
 
 .row .day{
   color:var(--muted);
   font-weight:720;
-  font-size:13px
+  font-size:13px;
 }
 
 .row.today .day{
-  color:var(--ok)
+  color:var(--ok);
 }
 
 .row .hours{
   font-weight:720;
   font-variant-numeric:tabular-nums;
   font-size:13px;
-  line-height:1.4
+  line-height:1.4;
 }
 
 .row .hours.holiday{
-  color:var(--pause)
+  color:var(--pause);
 }
 
 .statusCard{
@@ -177,7 +179,8 @@ header{
   display:flex;
   flex-direction:column;
   justify-content:space-between;
-  min-height:0
+  min-height:0;
+  min-width:0;
 }
 
 .statusHead{
@@ -186,14 +189,17 @@ header{
   justify-content:flex-start;
   gap:10px;
   flex-wrap:nowrap;
+  container-type:inline-size;
 }
 
 .bigStatus{
-  font-size:clamp(36px,4vw,54px);
+  font-size:clamp(24px,3vw,42px);
+  font-size:min(10.5cqi,42px);
   font-weight:950;
   letter-spacing:-.03em;
   line-height:1;
   margin:0;
+  white-space:nowrap;
 }
 
 .bigStatus.open{color:var(--ok)}
@@ -210,40 +216,38 @@ header{
   padding:0;
   background:var(--no);
   box-shadow:0 0 0 0 rgba(255,77,109,.55);
-  transition:transform .15s ease, filter .15s ease;
+  transition:transform .15s ease,filter .15s ease;
   appearance:none;
-  -webkit-appearance:none
+  -webkit-appearance:none;
 }
 
 .liveDotBtn:hover{
   transform:scale(1.12);
-  filter:brightness(1.08)
+  filter:brightness(1.08);
 }
 
 .liveDotBtn:active{
-  transform:scale(.95)
+  transform:scale(.95);
 }
 
 .liveDotBtn:focus-visible{
-  outline:none;
-  box-shadow:
-    0 0 0 3px rgba(255,255,255,.16),
-    0 0 0 6px rgba(46,229,157,.22)
+  outline:2px solid white;
+  outline-offset:5px;
 }
 
 .liveDotBtn.open{
   background:var(--ok);
-  animation:pulseGreen 1.8s infinite
+  animation:pulseGreen 1.8s infinite;
 }
 
 .liveDotBtn.pause{
   background:var(--pause);
-  animation:pulseYellow 1.8s infinite
+  animation:pulseYellow 1.8s infinite;
 }
 
 .liveDotBtn.closed{
   background:var(--no);
-  animation:pulseRed 1.8s infinite
+  animation:pulseRed 1.8s infinite;
 }
 
 @keyframes pulseGreen{
@@ -306,7 +310,7 @@ header{
   min-width:0;
   display:flex;
   flex-direction:column;
-  gap:4px
+  gap:4px;
 }
 
 .digitalInline{
@@ -315,38 +319,42 @@ header{
   line-height:1;
   color:var(--text);
   font-variant-numeric:tabular-nums;
-  letter-spacing:-.02em
+  letter-spacing:-.02em;
 }
 
 .dateInline{
   font-size:14px;
   color:var(--text);
   font-weight:760;
-  line-height:1.35
+  line-height:1.35;
 }
 
 .holidayInline{
   margin-top:2px;
   font-size:12px;
-  color:rgba(255,255,255,.78)
+  color:rgba(255,255,255,.78);
 }
 
-.holidayInline strong{color:var(--text)}
+.holidayInline strong{
+  color:var(--text);
+}
 
 .countdown{
   margin-top:10px;
   font-size:15px;
   color:var(--muted);
-  font-variant-numeric:tabular-nums
+  font-variant-numeric:tabular-nums;
 }
 
-.countdown strong{color:var(--text)}
+.countdown strong{
+  color:var(--text);
+}
 
 .detail{
   margin-top:10px;
   font-size:18px;
   font-weight:850;
-  line-height:1.35
+  line-height:1.35;
 }
 
 .weatherCard{
@@ -396,12 +404,13 @@ header{
   border-top:1px solid var(--line);
   font-size:13px;
   color:var(--muted);
-  line-height:1.7
+  line-height:1.7;
+  overflow-wrap:anywhere;
 }
 
 .impressum a{
   color:var(--text);
-  text-decoration:none
+  text-decoration:none;
 }
 
 .address{
@@ -412,20 +421,152 @@ header{
   margin-top:10px;
 }
 
-@media (max-width:720px){
+/* ==========================================
+   WEIHNACHTSDEKORATION
+   ========================================== */
 
-  body{
-    display:block;
-    place-items:unset;
-    overflow:auto;
-    padding:12px
+.xmas-top,
+.xmas-bottom{
+  display:none;
+}
+
+body.weihnachten{
+  background:
+    radial-gradient(900px 650px at 15% 0%,
+      rgba(36,135,86,.23),transparent 65%),
+    radial-gradient(850px 650px at 90% 10%,
+      rgba(175,35,49,.16),transparent 60%),
+    radial-gradient(800px 450px at 50% 100%,
+      rgba(216,171,81,.08),transparent 65%),
+    linear-gradient(180deg,#050906,#0b1510);
+  background-attachment:fixed;
+}
+
+.weihnachten .shell{
+  padding-top:48px;
+  padding-bottom:60px;
+  border-color:rgba(224,190,115,.32);
+  background:linear-gradient(
+    180deg,
+    rgba(25,39,30,.97),
+    rgba(13,23,18,.97)
+  );
+  box-shadow:
+    0 26px 70px rgba(0,0,0,.60),
+    0 0 45px rgba(255,215,130,.08);
+}
+
+.weihnachten .logoCard{
+  border-color:rgba(222,190,122,.24);
+}
+
+.weihnachten .xmas-top,
+.weihnachten .xmas-bottom{
+  position:absolute;
+  left:0;
+  width:100%;
+  pointer-events:none;
+  user-select:none;
+  z-index:3;
+  display:block;
+}
+
+.weihnachten .xmas-top{
+  top:0;
+  height:52px;
+}
+
+.weihnachten .xmas-bottom{
+  bottom:0;
+  height:60px;
+}
+
+.xmas-glow{
+  animation:xmasGlow 3.5s ease-in-out infinite alternate;
+}
+
+.xmas-stars{
+  animation:xmasStars 2.8s ease-in-out infinite alternate;
+}
+
+@keyframes xmasGlow{
+  from{opacity:.55}
+  to{opacity:1}
+}
+
+@keyframes xmasStars{
+  from{opacity:.45}
+  to{opacity:1}
+}
+
+/* Schneefall im Hintergrund */
+
+body.weihnachten::before,
+body.weihnachten::after{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:0;
+}
+
+body.weihnachten::before{
+  background-image:
+    radial-gradient(circle,#fff 1.3px,transparent 1.8px),
+    radial-gradient(circle,#fff 1px,transparent 1.5px),
+    radial-gradient(circle,#ffe1a0 1.2px,transparent 1.7px);
+  background-size:
+    143px 143px,
+    217px 217px,
+    283px 283px;
+  background-position:
+    15px 20px,
+    80px 75px,
+    130px 40px;
+  opacity:.30;
+  animation:xmasSnow 28s linear infinite;
+}
+
+body.weihnachten::after{
+  background-image:
+    radial-gradient(circle,#fff 2px,transparent 2.5px),
+    radial-gradient(circle,#fff 1.5px,transparent 2px);
+  background-size:
+    251px 251px,
+    337px 337px;
+  background-position:
+    40px 10px,
+    150px 100px;
+  opacity:.17;
+  animation:xmasSnowLarge 38s linear infinite;
+}
+
+@keyframes xmasSnow{
+  to{
+    background-position:
+      15px 163px,
+      80px 292px,
+      130px 323px;
   }
+}
 
-  .shell{max-height:none}
+@keyframes xmasSnowLarge{
+  to{
+    background-position:
+      40px 261px,
+      150px 437px;
+  }
+}
+
+/* ==========================================
+   TABLETS UND SMARTPHONES
+   ========================================== */
+
+@media(max-width:820px){
 
   .content{
     display:flex;
-    flex-direction:column
+    flex-direction:column;
   }
 
   .content .panel:first-child{
@@ -436,8 +577,35 @@ header{
     order:1;
   }
 
-  .panel{width:100%}
-  .shell{border-radius:18px}
+  .panel+.panel{
+    border-left:none;
+    border-top:none;
+  }
+
+  .content .panel:first-child{
+    border-top:1px solid var(--line);
+  }
+
+  .statusCard{
+    height:auto;
+  }
+}
+
+@media(max-width:720px){
+
+  body{
+    display:block;
+    padding:12px;
+  }
+
+  .shell{
+    border-radius:18px;
+  }
+
+  .weihnachten .shell{
+    padding-top:46px;
+    padding-bottom:58px;
+  }
 
   header{
     padding:14px 14px 10px;
@@ -463,24 +631,24 @@ header{
     line-height:1.3;
   }
 
-  .panel{padding:14px}
-
-  .panel+.panel{
-    border-left:none;
-    border-top:1px solid var(--line)
+  .panel{
+    width:100%;
+    padding:14px;
   }
 
   .row{
     grid-template-columns:1fr;
-    gap:6px
+    gap:6px;
   }
 
-  .day{font-size:12px}
+  .row .day{
+    font-size:12px;
+  }
 
-  .hours{
+  .row .hours{
     font-size:13px;
     line-height:1.35;
-    word-break:break-word
+    overflow-wrap:anywhere;
   }
 
   .statusHead{
@@ -491,55 +659,237 @@ header{
 
   .liveDotBtn{
     width:16px;
-    height:16px
+    height:16px;
   }
 
   .bigStatus{
-    font-size:clamp(34px,10vw,44px);
+    font-size:clamp(22px,7vw,44px);
+    font-size:min(10.5cqi,44px);
     line-height:1;
   }
 
   .metaCard{
     padding:11px 12px;
-    gap:10px
+    gap:10px;
   }
 
   .digitalInline{
-    font-size:22px
+    font-size:22px;
   }
 
   .dateInline{
     font-size:13px;
-    line-height:1.35
+    line-height:1.35;
   }
 
   .detail{
     font-size:16px;
     line-height:1.3;
-    word-break:break-word
+    overflow-wrap:anywhere;
   }
 
-  .countdown{font-size:14px}
-  .impressum{font-size:13px}
-  .statusCard{height:auto}
+  .countdown{
+    font-size:14px;
+  }
+
+  .impressum{
+    font-size:13px;
+  }
+
+  .statusCard{
+    height:auto;
+  }
+}
+
+@media(prefers-reduced-motion:reduce){
+
+  .xmas-glow,
+  .xmas-stars,
+  .liveDotBtn,
+  body.weihnachten::before,
+  body.weihnachten::after{
+    animation:none!important;
+  }
 }
 </style>
 </head>
 
+<!--
+==========================================
+WEIHNACHTSDEKO EIN:
+<body class="weihnachten">
+
+WEIHNACHTSDEKO AUS:
 <body>
+==========================================
+-->
+
+<body class="weihnachten">
+
 <div class="wrap">
   <div class="shell" id="appShell">
+
+    <!-- ==========================================
+         WEIHNACHTLICHE LICHTERKETTE
+         ========================================== -->
+
+    <svg class="xmas-top"
+         xmlns="http://www.w3.org/2000/svg"
+         width="100%" height="52"
+         aria-hidden="true">
+
+      <defs>
+
+        <radialGradient id="xmRed"
+                        cx="30%" cy="25%" r="80%">
+          <stop offset="0%" stop-color="#ffaaa1"/>
+          <stop offset="30%" stop-color="#ed3945"/>
+          <stop offset="75%" stop-color="#b30d26"/>
+          <stop offset="100%" stop-color="#610717"/>
+        </radialGradient>
+
+        <radialGradient id="xmGold"
+                        cx="30%" cy="25%" r="80%">
+          <stop offset="0%" stop-color="#fff9cd"/>
+          <stop offset="30%" stop-color="#ffda79"/>
+          <stop offset="75%" stop-color="#d89a2e"/>
+          <stop offset="100%" stop-color="#805216"/>
+        </radialGradient>
+
+        <radialGradient id="xmLight">
+          <stop offset="0%" stop-color="#fffce1"/>
+          <stop offset="22%" stop-color="#ffdf91"
+                stop-opacity=".85"/>
+          <stop offset="100%" stop-color="#ffc55a"
+                stop-opacity="0"/>
+        </radialGradient>
+
+        <g id="xmBulb">
+          <circle r="12" fill="url(#xmLight)"/>
+          <circle r="3.1" fill="#fff1bc"/>
+          <circle r="1.7" fill="#ffffff"/>
+        </g>
+
+        <g id="xmStar">
+          <path d="M0 -7 L1.7 -2.3 L6.7 -2.2
+                   L2.7 .9 L4.1 5.7 L0 2.9
+                   L-4.1 5.7 L-2.7 .9
+                   L-6.7 -2.2 L-1.7 -2.3 Z"
+                fill="#f5d485"/>
+        </g>
+
+        <pattern id="xmGarland"
+                 patternUnits="userSpaceOnUse"
+                 width="240" height="52">
+
+          <!-- Kabel -->
+
+          <path d="M0 5 Q60 25 120 5 Q180 25 240 5"
+                fill="none"
+                stroke="#53725a"
+                stroke-width="1.8"/>
+
+          <!-- Goldene Aufhängungen -->
+
+          <g stroke="#d7bb79" stroke-width="1">
+            <path d="M60 15 V28"/>
+            <path d="M180 15 V25"/>
+          </g>
+
+          <!-- Rote Weihnachtskugel -->
+
+          <rect x="57" y="25"
+                width="6" height="5"
+                rx="1" fill="#d9ba70"/>
+
+          <circle cx="60" cy="37" r="9"
+                  fill="url(#xmRed)"
+                  stroke="#ff9898"
+                  stroke-opacity=".35"/>
+
+          <ellipse cx="56.8" cy="33.4"
+                   rx="1.8" ry="2.6"
+                   fill="#fff"
+                   opacity=".48"
+                   transform="rotate(32 56.8 33.4)"/>
+
+          <!-- Goldene Weihnachtskugel -->
+
+          <rect x="177" y="22"
+                width="6" height="5"
+                rx="1" fill="#d9ba70"/>
+
+          <circle cx="180" cy="34" r="9"
+                  fill="url(#xmGold)"
+                  stroke="#ffe8ad"
+                  stroke-opacity=".5"/>
+
+          <ellipse cx="176.8" cy="30.4"
+                   rx="1.8" ry="2.6"
+                   fill="#fff"
+                   opacity=".55"
+                   transform="rotate(32 176.8 30.4)"/>
+
+          <!-- Warmweiße Lichter -->
+
+          <g class="xmas-glow">
+            <use href="#xmBulb" x="15" y="9.4"/>
+            <use href="#xmBulb" x="45" y="14.4"/>
+            <use href="#xmBulb" x="75" y="14.4"/>
+            <use href="#xmBulb" x="105" y="9.4"/>
+            <use href="#xmBulb" x="135" y="9.4"/>
+            <use href="#xmBulb" x="165" y="14.4"/>
+            <use href="#xmBulb" x="195" y="14.4"/>
+            <use href="#xmBulb" x="225" y="9.4"/>
+          </g>
+
+          <!-- Goldene Sterne -->
+
+          <g class="xmas-stars">
+            <use href="#xmStar" x="25" y="32"/>
+            <use href="#xmStar" x="120" y="27"/>
+            <use href="#xmStar" x="216" y="35"/>
+          </g>
+
+          <g fill="#fff5d5" opacity=".65">
+            <circle cx="93" cy="35" r="1.2"/>
+            <circle cx="149" cy="39" r="1.4"/>
+            <circle cx="8" cy="42" r="1"/>
+            <circle cx="231" cy="26" r="1"/>
+            <circle cx="106" cy="45" r="1"/>
+          </g>
+
+        </pattern>
+
+      </defs>
+
+      <rect width="100%" height="52"
+            fill="url(#xmGarland)"/>
+
+    </svg>
+
+    <!-- ==========================================
+         LOGO
+         ========================================== -->
 
     <header>
       <div class="brand">
         <div class="logoCard">
-          <img src="liutografie-logo.jpg?v=2" alt="Liutografie Logo">
+
+          <img src="liutografie-logo.jpg?v=2"
+               alt="Liutografie Logo">
+
           <div class="logoSubline">
             Passbilder &amp; Dokumentenfotos · digital mit QR-Code sowie für Führerschein und weitere Dokumente
           </div>
+
         </div>
       </div>
     </header>
+
+    <!-- ==========================================
+         HAUPTINHALT
+         ========================================== -->
 
     <div class="content">
 
@@ -548,66 +898,282 @@ header{
       </div>
 
       <div class="panel">
+
         <div class="statusCard">
 
           <div>
+
             <div class="statusHead">
+
               <button
+                type="button"
                 class="liveDotBtn closed"
                 id="liveDotBtn"
                 aria-label="Vollbild umschalten"
                 title="Vollbild">
               </button>
 
-              <div class="bigStatus closed" id="bigStatus">
+              <div class="bigStatus closed"
+                   id="bigStatus">
                 GESCHLOSSEN
               </div>
+
             </div>
+
+            <!-- Uhrzeit und Datum -->
 
             <div class="metaCard">
               <div class="metaText">
-                <div class="digitalInline" id="digitalClock"></div>
-                <div class="dateInline" id="date"></div>
-                <div class="holidayInline" id="holidayLine" style="display:none;"></div>
+
+                <div class="digitalInline"
+                     id="digitalClock"></div>
+
+                <div class="dateInline"
+                     id="date"></div>
+
+                <div class="holidayInline"
+                     id="holidayLine"
+                     style="display:none;"></div>
+
               </div>
             </div>
 
-            <div class="metaCard weatherCard" id="weatherCard">
+            <!-- Wetter -->
+
+            <div class="metaCard weatherCard"
+                 id="weatherCard">
+
               <div class="metaText">
+
                 <div class="weatherTitle">
                   Wetter in Bad Nenndorf
                 </div>
 
                 <div class="weatherMain">
+
                   <span id="weatherTemp">--°C</span>
-                  <span id="weatherDesc">Wird geladen …</span>
+
+                  <span id="weatherDesc">
+                    Wird geladen …
+                  </span>
+
                 </div>
 
-                <div class="weatherSub" id="weatherSub"></div>
+                <div class="weatherSub"
+                     id="weatherSub"></div>
+
               </div>
+
             </div>
 
-            <div class="countdown" id="countdown" style="display:none;"></div>
+            <!-- Countdown -->
+
+            <div class="countdown"
+                 id="countdown"
+                 style="display:none;"></div>
+
             <div class="detail" id="detail">—</div>
+
           </div>
 
+          <!-- Impressum -->
+
           <div class="impressum">
+
             <div><strong>Impressum</strong></div>
+
             <div><strong>Sascha Liuto</strong></div>
+
             <div>Fotograf</div>
-            <div class="address">Am Thermalbad 1, 31542 Bad Nenndorf</div>
+
+            <div class="address">
+              Am Thermalbad 1, 31542 Bad Nenndorf
+            </div>
+
             <div class="contactGap">
-              <a href="tel:05723917979">05723 / 917979</a>
+              <a href="tel:05723917979">
+                05723 / 917979
+              </a>
             </div>
+
             <div>
-              <a href="mailto:saschaliuto@gmail.com">saschaliuto@gmail.com</a>
+              <a href="mailto:saschaliuto@gmail.com">
+                saschaliuto@gmail.com
+              </a>
             </div>
+
           </div>
 
         </div>
+
       </div>
 
     </div>
+
+    <!-- ==========================================
+         VERSCHNEITE TANNENLANDSCHAFT
+         ========================================== -->
+
+    <svg class="xmas-bottom"
+         xmlns="http://www.w3.org/2000/svg"
+         width="100%" height="60"
+         aria-hidden="true">
+
+      <defs>
+
+        <linearGradient id="xmSnowGround"
+                        x1="0%" y1="0%"
+                        x2="0%" y2="100%">
+
+          <stop offset="0%" stop-color="#edf6f5"/>
+          <stop offset="100%" stop-color="#a8c8c8"/>
+
+        </linearGradient>
+
+        <linearGradient id="xmTreeGreen"
+                        x1="0%" y1="0%"
+                        x2="100%" y2="100%">
+
+          <stop offset="0%" stop-color="#35785a"/>
+          <stop offset="100%" stop-color="#0b3027"/>
+
+        </linearGradient>
+
+        <!-- Verschneite Tanne -->
+
+        <g id="xmTree">
+
+          <rect x="-2" y="33"
+                width="4" height="12"
+                fill="#645342"/>
+
+          <path d="M0 0 L-8 15 L-4 14
+                   L-12 26 L-6 24
+                   L-16 38 L16 38
+                   L6 24 L12 26
+                   L4 14 L8 15 Z"
+                fill="url(#xmTreeGreen)"/>
+
+          <path d="M0 0 L-5 10 L-1 8
+                   L3 11 L5 10 Z"
+                fill="#f0f8f6"/>
+
+          <path d="M-8 15 L-4 14 L-9 22
+                   L-3 19 L2 22 L6 19
+                   L4 14 L8 15 L0 11 Z"
+                fill="#e1eeec"/>
+
+          <path d="M-12 26 L-6 24 L-12 33
+                   L-6 30 L0 33 L7 30
+                   L12 33 L6 24 L12 26
+                   L0 22 Z"
+                fill="#dcebe9"/>
+
+        </g>
+
+        <pattern id="xmForest"
+                 patternUnits="userSpaceOnUse"
+                 width="320" height="60">
+
+          <!-- Weiße Schneeflocken -->
+
+          <g fill="#fff" opacity=".68">
+            <circle cx="18" cy="12" r="1.1"/>
+            <circle cx="73" cy="7" r="1.3"/>
+            <circle cx="128" cy="23" r="1"/>
+            <circle cx="164" cy="10" r="1.4"/>
+            <circle cx="235" cy="16" r="1"/>
+            <circle cx="301" cy="8" r="1.3"/>
+          </g>
+
+          <!-- Goldene Lichtpunkte -->
+
+          <g fill="#ffdc8d" class="xmas-stars">
+            <circle cx="104" cy="12" r="1.5"/>
+            <circle cx="212" cy="7" r="1.3"/>
+            <circle cx="281" cy="24" r="1.2"/>
+          </g>
+
+          <!-- Hintere Schneehügel -->
+
+          <path d="M0 45
+                   Q40 28 80 43
+                   T160 45
+                   Q200 29 240 43
+                   T320 45
+                   V60 H0 Z"
+                fill="#89aaa5"
+                opacity=".65"/>
+
+          <!-- Hintere Tannen -->
+
+          <g opacity=".66">
+
+            <use href="#xmTree"
+                 transform="translate(22 24) scale(.6)"/>
+
+            <use href="#xmTree"
+                 transform="translate(91 20) scale(.7)"/>
+
+            <use href="#xmTree"
+                 transform="translate(148 27) scale(.5)"/>
+
+            <use href="#xmTree"
+                 transform="translate(220 19) scale(.7)"/>
+
+            <use href="#xmTree"
+                 transform="translate(294 23) scale(.6)"/>
+
+          </g>
+
+          <!-- Vordere Tannen -->
+
+          <use href="#xmTree"
+               transform="translate(46 5) scale(1.05)"/>
+
+          <use href="#xmTree"
+               transform="translate(68 17) scale(.8)"/>
+
+          <use href="#xmTree"
+               transform="translate(116 15) scale(.85)"/>
+
+          <use href="#xmTree"
+               transform="translate(183 3) scale(1.12)"/>
+
+          <use href="#xmTree"
+               transform="translate(204 21) scale(.7)"/>
+
+          <use href="#xmTree"
+               transform="translate(260 9) scale(.95)"/>
+
+          <!-- Schneedecke -->
+
+          <path d="M0 47
+                   Q40 41 80 47
+                   T160 47
+                   Q200 40 240 47
+                   T320 47
+                   V60 H0 Z"
+                fill="url(#xmSnowGround)"/>
+
+          <path d="M0 54
+                   Q40 48 80 54
+                   T160 54
+                   Q200 48 240 54
+                   T320 54
+                   V60 H0 Z"
+                fill="#f1f8f7"
+                opacity=".65"/>
+
+        </pattern>
+
+      </defs>
+
+      <rect width="100%" height="60"
+            fill="url(#xmForest)"/>
+
+    </svg>
+
   </div>
 </div>
 
@@ -656,34 +1222,62 @@ const dayNames = [
 ];
 
 function toMinutes(hhmm){
+
   const h = parseInt(hhmm.slice(0,2),10);
   const m = parseInt(hhmm.slice(3,5),10);
+
   return h * 60 + m;
 }
 
 function ymd(date){
+
   const y = date.getFullYear();
-  const m = String(date.getMonth() + 1).padStart(2,"0");
-  const d = String(date.getDate()).padStart(2,"0");
+
+  const m = String(
+    date.getMonth() + 1
+  ).padStart(2,"0");
+
+  const d = String(
+    date.getDate()
+  ).padStart(2,"0");
 
   return `${y}-${m}-${d}`;
 }
 
 function formatCountdown(ms){
-  const totalSec = Math.max(0, Math.floor(ms / 1000));
+
+  const totalSec = Math.max(
+    0,
+    Math.ceil(ms / 1000)
+  );
+
   const days = Math.floor(totalSec / 86400);
-  const hours = Math.floor((totalSec % 86400) / 3600);
-  const minutes = Math.floor((totalSec % 3600) / 60);
+
+  const hours = Math.floor(
+    (totalSec % 86400) / 3600
+  );
+
+  const minutes = Math.floor(
+    (totalSec % 3600) / 60
+  );
+
   const seconds = totalSec % 60;
 
   const time = [hours,minutes,seconds]
     .map(n => String(n).padStart(2,"0"))
     .join(":");
 
-  return days > 0 ? `${days}T ${time}` : time;
+  return days > 0
+    ? `${days}T ${time}`
+    : time;
 }
 
+// ==========================================
+// OSTERSONNTAG BERECHNEN
+// ==========================================
+
 function easterSunday(year){
+
   const a = year % 19;
   const b = Math.floor(year / 100);
   const c = year % 100;
@@ -691,18 +1285,32 @@ function easterSunday(year){
   const e = b % 4;
   const f = Math.floor((b + 8) / 25);
   const g = Math.floor((b - f + 1) / 3);
-  const h = (19 * a + b - d - g + 15) % 30;
+
+  const h =
+    (19 * a + b - d - g + 15) % 30;
+
   const i = Math.floor(c / 4);
   const k = c % 4;
-  const l = (32 + 2 * e + 2 * i - h - k) % 7;
-  const m = Math.floor((a + 11 * h + 22 * l) / 451);
-  const month = Math.floor((h + l - 7 * m + 114) / 31);
-  const day = ((h + l - 7 * m + 114) % 31) + 1;
 
-  return new Date(year, month - 1, day);
+  const l =
+    (32 + 2 * e + 2 * i - h - k) % 7;
+
+  const m = Math.floor(
+    (a + 11 * h + 22 * l) / 451
+  );
+
+  const month = Math.floor(
+    (h + l - 7 * m + 114) / 31
+  );
+
+  const day =
+    ((h + l - 7 * m + 114) % 31) + 1;
+
+  return new Date(year,month - 1,day);
 }
 
-function addDays(date, n){
+function addDays(date,n){
+
   const d = new Date(date);
 
   d.setDate(d.getDate() + n);
@@ -711,9 +1319,12 @@ function addDays(date, n){
   return d;
 }
 
-// Gesetzliche Feiertage in Niedersachsen
+// ==========================================
+// GESETZLICHE FEIERTAGE IN NIEDERSACHSEN
+// ==========================================
 
 function holidaysNDS(year){
+
   const map = new Map();
 
   map.set(`${year}-01-01`, "Neujahr");
@@ -725,10 +1336,25 @@ function holidaysNDS(year){
 
   const easter = easterSunday(year);
 
-  map.set(ymd(addDays(easter, -2)), "Karfreitag");
-  map.set(ymd(addDays(easter, 1)), "Ostermontag");
-  map.set(ymd(addDays(easter, 39)), "Christi Himmelfahrt");
-  map.set(ymd(addDays(easter, 50)), "Pfingstmontag");
+  map.set(
+    ymd(addDays(easter,-2)),
+    "Karfreitag"
+  );
+
+  map.set(
+    ymd(addDays(easter,1)),
+    "Ostermontag"
+  );
+
+  map.set(
+    ymd(addDays(easter,39)),
+    "Christi Himmelfahrt"
+  );
+
+  map.set(
+    ymd(addDays(easter,50)),
+    "Pfingstmontag"
+  );
 
   return map;
 }
@@ -736,16 +1362,25 @@ function holidaysNDS(year){
 const holidayCache = new Map();
 
 function holidayName(date){
+
   const year = date.getFullYear();
 
   if(!holidayCache.has(year)){
-    holidayCache.set(year, holidaysNDS(year));
+
+    holidayCache.set(
+      year,
+      holidaysNDS(year)
+    );
   }
 
-  return holidayCache.get(year).get(ymd(date)) || null;
+  return holidayCache.get(year).get(
+    ymd(date)
+  ) || null;
 }
 
-// Öffnungszeiten für das jeweilige Datum ermitteln
+// ==========================================
+// ÖFFNUNGSZEITEN FÜR DAS JEWEILIGE DATUM
+// ==========================================
 
 function slotsForDate(date){
 
@@ -753,35 +1388,47 @@ function slotsForDate(date){
     return [];
   }
 
-  return specialSchedule[ymd(date)] ?? schedule[date.getDay()];
+  return specialSchedule[ymd(date)]
+    ?? schedule[date.getDay()];
 }
+
+// ==========================================
+// DIGITALE UHR
+// ==========================================
 
 function updateClock(now){
 
-  document.getElementById("digitalClock").textContent =
-    now.toLocaleTimeString("de-DE", {
+  document.getElementById("digitalClock")
+    .textContent = now.toLocaleTimeString("de-DE",{
       hour:"2-digit",
       minute:"2-digit",
       second:"2-digit"
     });
 }
 
-// Aktuellen Öffnungsstatus ermitteln
+// ==========================================
+// AKTUELLEN ÖFFNUNGSSTATUS ERMITTELN
+// ==========================================
 
 function statusNow(now){
 
-  const minutes = now.getHours() * 60 + now.getMinutes();
+  const minutes =
+    now.getHours() * 60 + now.getMinutes();
+
   const slots = slotsForDate(now);
 
   for(let idx = 0; idx < slots.length; idx++){
 
-    const [start, end] = slots[idx];
+    const [start,end] = slots[idx];
 
     if(minutes < toMinutes(start)){
 
       return idx === 0
-        ? { state:"closed" }
-        : { state:"pause", resumesAt:start };
+        ? {state:"closed"}
+        : {
+            state:"pause",
+            resumesAt:start
+          };
     }
 
     if(minutes < toMinutes(end)){
@@ -789,6 +1436,7 @@ function statusNow(now){
       const nextSlot = slots[idx + 1];
 
       if(nextSlot){
+
         return {
           state:"open",
           until:end,
@@ -803,20 +1451,25 @@ function statusNow(now){
     }
   }
 
-  return { state:"closed" };
+  return {
+    state:"closed"
+  };
 }
 
-// Nächsten tatsächlichen Öffnungstermin berechnen
+// ==========================================
+// NÄCHSTEN ÖFFNUNGSTERMIN BERECHNEN
+// ==========================================
 
 function nextOpeningDate(now){
 
   for(let add = 0; add <= 14; add++){
 
-    const date = addDays(now, add);
+    const date = addDays(now,add);
 
     for(const [start] of slotsForDate(date)){
 
       const minutes = toMinutes(start);
+
       const opening = new Date(date);
 
       opening.setHours(
@@ -845,42 +1498,62 @@ function getStartOfWeekMonday(baseDate){
   );
 }
 
-// Wochenübersicht erstellen
+// ==========================================
+// WOCHENÜBERSICHT ERSTELLEN
+// ==========================================
 
 function renderWeek(){
 
   const now = new Date();
-  const list = document.getElementById("hoursList");
+
+  const list =
+    document.getElementById("hoursList");
 
   list.innerHTML = "";
 
-  const monday = getStartOfWeekMonday(now);
+  const monday =
+    getStartOfWeekMonday(now);
 
   for(let i = 0; i < 7; i++){
 
-    const targetDate = addDays(monday, i);
-    const weekday = targetDate.getDay();
+    const targetDate =
+      addDays(monday,i);
 
-    const row = document.createElement("div");
+    const weekday =
+      targetDate.getDay();
+
+    const row =
+      document.createElement("div");
 
     row.className =
-      "row" + (ymd(targetDate) === ymd(now) ? " today" : "");
+      "row" +
+      (ymd(targetDate) === ymd(now)
+        ? " today"
+        : "");
 
-    const dayEl = document.createElement("div");
+    const dayEl =
+      document.createElement("div");
 
     dayEl.className = "day";
-    dayEl.textContent = dayNames[weekday];
 
-    const hoursEl = document.createElement("div");
+    dayEl.textContent =
+      dayNames[weekday];
+
+    const hoursEl =
+      document.createElement("div");
 
     hoursEl.className = "hours";
 
-    const hol = holidayName(targetDate);
-    const slots = slotsForDate(targetDate);
+    const hol =
+      holidayName(targetDate);
 
-    // Feiertage und Sonderöffnungszeiten gelb markieren
+    const slots =
+      slotsForDate(targetDate);
+
+    // Feiertage und Sonderzeiten gelb markieren
 
     if(hol || ymd(targetDate) in specialSchedule){
+
       hoursEl.classList.add("holiday");
     }
 
@@ -892,7 +1565,9 @@ function renderWeek(){
     } else {
 
       hoursEl.textContent = slots.length
-        ? slots.map(slot => `${slot[0]}–${slot[1]}`).join(" · ")
+        ? slots.map(
+            slot => `${slot[0]}–${slot[1]}`
+          ).join(" · ")
         : "geschlossen";
     }
 
@@ -903,14 +1578,22 @@ function renderWeek(){
   }
 }
 
+// ==========================================
+// FARBIGER LIVE-PUNKT
+// ==========================================
+
 function setLiveDot(state){
 
-  const btn = document.getElementById("liveDotBtn");
+  const btn =
+    document.getElementById("liveDotBtn");
 
-  btn.className = `liveDotBtn ${state}`;
+  btn.className =
+    `liveDotBtn ${state}`;
 }
 
-// Live-Status und Countdown aktualisieren
+// ==========================================
+// LIVE-STATUS UND COUNTDOWN
+// ==========================================
 
 function renderStatus(){
 
@@ -918,16 +1601,20 @@ function renderStatus(){
 
   updateClock(now);
 
-  document.getElementById("date").textContent =
-    now.toLocaleDateString("de-DE", {
+  document.getElementById("date")
+    .textContent = now.toLocaleDateString("de-DE",{
+
       weekday:"long",
       day:"2-digit",
       month:"long",
       year:"numeric"
     });
 
-  const todayHol = holidayName(now);
-  const holidayLine = document.getElementById("holidayLine");
+  const todayHol =
+    holidayName(now);
+
+  const holidayLine =
+    document.getElementById("holidayLine");
 
   if(todayHol){
 
@@ -944,9 +1631,14 @@ function renderStatus(){
 
   const st = statusNow(now);
 
-  const big = document.getElementById("bigStatus");
-  const detail = document.getElementById("detail");
-  const cd = document.getElementById("countdown");
+  const big =
+    document.getElementById("bigStatus");
+
+  const detail =
+    document.getElementById("detail");
+
+  const cd =
+    document.getElementById("countdown");
 
   const prefix = todayHol
     ? `Heute: ${todayHol} · `
@@ -986,7 +1678,9 @@ function renderStatus(){
     big.textContent = "MITTAGSPAUSE";
     big.className = "bigStatus pause";
 
-    const resumeMin = toMinutes(st.resumesAt);
+    const resumeMin =
+      toMinutes(st.resumesAt);
+
     const resume = new Date(now);
 
     resume.setHours(
@@ -1018,14 +1712,21 @@ function renderStatus(){
 
   if(next){
 
-    const hh = String(next.getHours()).padStart(2,"0");
-    const mm = String(next.getMinutes()).padStart(2,"0");
+    const hh = String(
+      next.getHours()
+    ).padStart(2,"0");
 
-    const dateText = next.toLocaleDateString("de-DE", {
-      day:"2-digit",
-      month:"2-digit",
-      year:"numeric"
-    });
+    const mm = String(
+      next.getMinutes()
+    ).padStart(2,"0");
+
+    const dateText =
+      next.toLocaleDateString("de-DE",{
+
+        day:"2-digit",
+        month:"2-digit",
+        year:"numeric"
+      });
 
     cd.style.display = "block";
 
@@ -1044,39 +1745,41 @@ function renderStatus(){
   }
 }
 
-// Wetterdaten
+// ==========================================
+// WETTERDATEN
+// ==========================================
 
 function weatherCodeToGerman(code){
 
   const map = {
-    0: "Klar",
-    1: "Überwiegend klar",
-    2: "Teilweise bewölkt",
-    3: "Bedeckt",
-    45: "Neblig",
-    48: "Raureifnebel",
-    51: "Leichter Nieselregen",
-    53: "Mäßiger Nieselregen",
-    55: "Starker Nieselregen",
-    56: "Leichter gefrierender Nieselregen",
-    57: "Starker gefrierender Nieselregen",
-    61: "Leichter Regen",
-    63: "Mäßiger Regen",
-    65: "Starker Regen",
-    66: "Leichter gefrierender Regen",
-    67: "Starker gefrierender Regen",
-    71: "Leichter Schneefall",
-    73: "Mäßiger Schneefall",
-    75: "Starker Schneefall",
-    77: "Schneekörner",
-    80: "Leichte Regenschauer",
-    81: "Mäßige Regenschauer",
-    82: "Starke Regenschauer",
-    85: "Leichte Schneeschauer",
-    86: "Starke Schneeschauer",
-    95: "Gewitter",
-    96: "Gewitter mit leichtem Hagel",
-    99: "Gewitter mit starkem Hagel"
+    0:"Klar",
+    1:"Überwiegend klar",
+    2:"Teilweise bewölkt",
+    3:"Bedeckt",
+    45:"Neblig",
+    48:"Raureifnebel",
+    51:"Leichter Nieselregen",
+    53:"Mäßiger Nieselregen",
+    55:"Starker Nieselregen",
+    56:"Leichter gefrierender Nieselregen",
+    57:"Starker gefrierender Nieselregen",
+    61:"Leichter Regen",
+    63:"Mäßiger Regen",
+    65:"Starker Regen",
+    66:"Leichter gefrierender Regen",
+    67:"Starker gefrierender Regen",
+    71:"Leichter Schneefall",
+    73:"Mäßiger Schneefall",
+    75:"Starker Schneefall",
+    77:"Schneekörner",
+    80:"Leichte Regenschauer",
+    81:"Mäßige Regenschauer",
+    82:"Starke Regenschauer",
+    85:"Leichte Schneeschauer",
+    86:"Starke Schneeschauer",
+    95:"Gewitter",
+    96:"Gewitter mit leichtem Hagel",
+    99:"Gewitter mit starkem Hagel"
   };
 
   return map[code] || "Unbekannt";
@@ -1084,11 +1787,18 @@ function weatherCodeToGerman(code){
 
 async function loadWeather(){
 
-  const tempEl = document.getElementById("weatherTemp");
-  const descEl = document.getElementById("weatherDesc");
-  const subEl = document.getElementById("weatherSub");
+  const tempEl =
+    document.getElementById("weatherTemp");
 
-  if(!tempEl || !descEl || !subEl) return;
+  const descEl =
+    document.getElementById("weatherDesc");
+
+  const subEl =
+    document.getElementById("weatherSub");
+
+  if(!tempEl || !descEl || !subEl){
+    return;
+  }
 
   try{
 
@@ -1103,27 +1813,45 @@ async function loadWeather(){
       `&wind_speed_unit=kmh` +
       `&timezone=Europe%2FBerlin`;
 
-    const res = await fetch(url, {
+    const res = await fetch(url,{
       cache:"no-store"
     });
 
     if(!res.ok){
-      throw new Error(`HTTP ${res.status}`);
+
+      throw new Error(
+        `HTTP ${res.status}`
+      );
     }
 
     const data = await res.json();
+
     const current = data.current;
 
     if(!current){
-      throw new Error("Keine Wetterdaten erhalten");
+
+      throw new Error(
+        "Keine Wetterdaten erhalten"
+      );
     }
 
-    const temp = Math.round(current.temperature_2m);
-    const feels = Math.round(current.apparent_temperature);
-    const wind = Math.round(current.wind_speed_10m);
-    const desc = weatherCodeToGerman(current.weather_code);
+    const temp = Math.round(
+      current.temperature_2m
+    );
+
+    const feels = Math.round(
+      current.apparent_temperature
+    );
+
+    const wind = Math.round(
+      current.wind_speed_10m
+    );
+
+    const desc =
+      weatherCodeToGerman(current.weather_code);
 
     tempEl.textContent = `${temp}°C`;
+
     descEl.textContent = desc;
 
     subEl.textContent =
@@ -1131,20 +1859,33 @@ async function loadWeather(){
 
   } catch(err){
 
-    console.error("Wetter konnte nicht geladen werden:", err);
+    console.error(
+      "Wetter konnte nicht geladen werden:",
+      err
+    );
 
     tempEl.textContent = "--°C";
-    descEl.textContent = "Wetter nicht verfügbar";
+
+    descEl.textContent =
+      "Wetter nicht verfügbar";
+
     subEl.textContent = "";
   }
 }
 
+// ==========================================
+// GESAMTE ANZEIGE AKTUALISIEREN
+// ==========================================
+
 function renderAll(){
+
   renderWeek();
   renderStatus();
 }
 
-// Vollbildmodus
+// ==========================================
+// VOLLBILDMODUS
+// ==========================================
 
 async function toggleFullscreen(){
 
@@ -1152,7 +1893,8 @@ async function toggleFullscreen(){
 
     if(!document.fullscreenElement){
 
-      await document.documentElement.requestFullscreen();
+      await document.documentElement
+        .requestFullscreen();
 
     } else {
 
@@ -1161,24 +1903,44 @@ async function toggleFullscreen(){
 
   } catch(err){
 
-    console.error("Vollbild fehlgeschlagen:", err);
+    console.error(
+      "Vollbild fehlgeschlagen:",
+      err
+    );
   }
 }
 
 document.getElementById("liveDotBtn")
-  .addEventListener("click", toggleFullscreen);
+  .addEventListener(
+    "click",
+    toggleFullscreen
+  );
 
-// Initialisierung
+// ==========================================
+// INITIALISIERUNG
+// ==========================================
 
 renderAll();
+
 loadWeather();
 
-// Automatische Aktualisierung
+// ==========================================
+// AUTOMATISCHE AKTUALISIERUNG
+// ==========================================
 
-setInterval(renderStatus, 1000);
-setInterval(renderWeek, 60000);
-setInterval(loadWeather, 600000);
+// Uhrzeit und Öffnungsstatus jede Sekunde
+
+setInterval(renderStatus,1000);
+
+// Wochenübersicht jede Minute
+
+setInterval(renderWeek,60000);
+
+// Wetter alle zehn Minuten
+
+setInterval(loadWeather,600000);
 
 </script>
+
 </body>
 </html>
